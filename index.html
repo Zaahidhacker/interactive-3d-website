@@ -101,6 +101,11 @@
     <button class="chip intent" data-target="#ring" data-msg="Ultraviolet world — calm outside, loud inside."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Night owl</button>
   </div>
   <p id="fit-answer" class="mono" role="status"></p>
+  <div class="fit-rail" aria-hidden="true">
+    <article class="fit-card"><span class="mono">01 · RUN</span><strong>ANC Max · IPX5*</strong><small>Galle Face pace, bus-proof bass.</small></article>
+    <article class="fit-card"><span class="mono">02 · CALLS</span><strong>6-mic array</strong><small>Your voice, not Pettah traffic.</small></article>
+    <article class="fit-card"><span class="mono">03 · FIT</span><strong>XS–XL ×6 · 4.1g</strong><small>Six tip sizes, feather stem.</small></article>
+  </div>
   <ul class="spec-row mono" aria-hidden="true"><li>XS–XL TIPS ×6</li><li>4.1G PER BUD</li><li>IPX5 RAIN-PROOF*</li><li>6-MIC CALL ARRAY</li><li>45MS GAME MODE*</li></ul>
 </section>
 
@@ -112,14 +117,14 @@
   <p class="eyebrow">03 — THE INDEX</p>
   <div class="index-wrap">
     <ul class="index-list">
-      <li data-pose="anc"><span class="idx-arrow">→</span>ANC</li>
-      <li data-pose="bass"><span class="idx-arrow">→</span>BASS</li>
-      <li data-pose="calls"><span class="idx-arrow">→</span>CALLS</li>
-      <li data-pose="battery"><span class="idx-arrow">→</span>BATTERY</li>
-      <li data-pose="fit"><span class="idx-arrow">→</span>FIT</li>
+      <li data-pose="anc"><span class="idx-arrow">→</span>ANC<span class="idx-meta">−48DB*</span></li>
+      <li data-pose="bass"><span class="idx-arrow">→</span>BASS<span class="idx-meta">11MM</span></li>
+      <li data-pose="calls"><span class="idx-arrow">→</span>CALLS<span class="idx-meta">6-MIC</span></li>
+      <li data-pose="battery"><span class="idx-arrow">→</span>BATTERY<span class="idx-meta">40H*</span></li>
+      <li data-pose="fit"><span class="idx-arrow">→</span>FIT<span class="idx-meta">4.1G</span></li>
     </ul>
     <div class="index-stage">
-      <div class="index-orb" id="index-orb"><span id="index-emoji"><svg class="ico ico-bud" viewBox="0 0 80 100" aria-hidden="true"><ellipse cx="35" cy="33" rx="26" ry="31" fill="#fff"/><path d="M50 18q16 4 14 16q-12 6-21-3z" fill="#c6f135"/><rect x="21" y="52" width="17" height="44" rx="8.5" fill="#fff" transform="rotate(8 27 73)"/><circle cx="30" cy="30" r="5.5" fill="#17102b"/></svg></span></div>
+      <div class="index-orb" id="index-orb"><span id="index-emoji"><svg class="ico ico-bud" viewBox="-72 -132 150 262" aria-hidden="true"><path d="M0 -118 C30 -118 48 -94 46 -64 C44 -38 30 -20 15 -8 L10 104 Q9 118 -4 118 Q-17 118 -18 104 L-24 -10 C-40 -24 -48 -44 -46 -70 C-44 -98 -28 -118 0 -118 Z" fill="#fff"/><path d="M34 -72 Q52 -70 58 -56 Q50 -42 34 -46 Q28 -60 34 -72Z" fill="#e9e6ff"/><ellipse cx="52" cy="-57" rx="15" ry="11" transform="rotate(34 52 -57)" fill="#f4f1ff"/><ellipse cx="60" cy="-51" rx="6" ry="4.2" transform="rotate(34 60 -51)" fill="#4a3a7a"/><ellipse cx="-17" cy="-86" rx="12" ry="25" transform="rotate(16 -17 -86)" fill="#fff" opacity=".45"/><rect x="-18" y="90" width="28" height="7" rx="3.5" fill="#c6f135"/></svg></span></div>
       <p id="index-copy"><strong>ANC</strong> — adaptive silence that reads the room 48,000 times a second.*</p>
       <div class="seg" role="group" aria-label="ANC mode">
         <button class="seg-btn active" data-anc="on">ANC On</button>
@@ -128,6 +133,7 @@
       </div>
       <canvas id="wave" width="520" height="90" aria-hidden="true"></canvas>
       <div class="voice-orb-wrap"><canvas id="voice-orb" width="150" height="150" aria-hidden="true"></canvas><p class="mono">VOICE ORB — BREATHES WITH ANC</p></div>
+      <div class="index-readout mono" aria-hidden="true"><span><strong>48K</strong> READS / SEC*</span><span><strong>6</strong> MICS</span><span><strong>45MS</strong> GAME*</span></div>
     </div>
   </div>
   <ul class="spec-row mono on-dark" aria-hidden="true"><li>ANC −48DB*</li><li>11MM BIO-CELLULOSE</li><li>40H TOTAL*</li><li>USB-C · 10MIN = 5H*</li><li>BLUETOOTH 5.4*</li></ul>
@@ -138,6 +144,9 @@
   <div class="tunnel-pin">
     <p class="eyebrow light">04 — THE ANC TUNNEL</p>
     <div id="tunnel-scene" aria-hidden="true"></div>
+    <p class="tunnel-side tunnel-side-l mono" aria-hidden="true">IN — COLOMBO<br/>AT FULL VOLUME</p>
+    <p class="tunnel-side tunnel-side-r mono" aria-hidden="true">OUT — YOUR<br/>TRACK ONLY</p>
+    <div class="tunnel-db mono" aria-hidden="true"><span>0DB</span><span>−18</span><span>−32</span><span>−48DB*</span></div>
     <h2 class="tunnel-title">Noise goes in.<br/><em>Nothing</em> comes out.</h2>
     <label class="scrub-label mono">SCRUB THE SILENCE <input type="range" id="tunnel-scrub" min="0" max="100" value="0"></label>
     <ul class="spec-row mono on-dark tunnel-spec" aria-hidden="true"><li>BUS RUMBLE −32DB</li><li>AC HUM −28DB</li><li>CROWD −18DB</li><li>YOUR TRACK 0DB</li></ul>
@@ -171,13 +180,14 @@
 <section id="bento" class="chapter-sans" data-chapter="06">
   <p class="eyebrow">06 — BENTO, BUT MAKE IT PROOF</p>
   <h2 class="reveal h-sans">Numbers<br/>that slap.</h2>
+  <p class="bento-lede">Every figure is a concept target, labelled with an asterisk — not inflated, not buried. The full receipts are in chapter 09.</p>
   <div class="bento-grid">
-    <article class="bento big tilt"><span class="b-tag">BATTERY</span><strong class="ticker-num" data-to="40">0</strong><span class="b-unit">hours total*</span><div class="batt-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42"/></svg></div></article>
-    <article class="bento tilt"><span class="b-tag">ANC DEPTH</span><strong>−<span class="ticker-num" data-to="48">0</span>dB*</strong><small>adaptive, wind-aware</small></article>
-    <article class="bento tilt"><span class="b-tag">DRIVER</span><strong><span class="ticker-num" data-to="11">0</span>mm</strong><small>bio-cellulose dome</small></article>
+    <article class="bento big tilt"><span class="b-tag">BATTERY</span><div class="b-detail b-detail-dark mono"><span>10H BUDS*</span><span>+ 30H CASE*</span><span>USB-C</span></div><div class="b-chargebar" aria-hidden="true"><i class="bcb-buds"></i><i class="bcb-case"></i></div><p class="b-charge-note mono">BUDS 10H* · CASE +30H* · 10MIN = 5H*</p><strong class="ticker-num" data-to="40">0</strong><span class="b-unit">hours total*</span><div class="batt-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42"/></svg></div></article>
+    <article class="bento tilt"><span class="b-tag">ANC DEPTH</span><div class="b-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><strong>−<span class="ticker-num" data-to="48">0</span>dB*</strong><small>adaptive, wind-aware</small></article>
+    <article class="bento tilt"><span class="b-tag">DRIVER</span><div class="b-rings" aria-hidden="true"></div><strong><span class="ticker-num" data-to="11">0</span>mm</strong><small>bio-cellulose dome</small></article>
     <article class="bento wide tilt"><span class="b-tag">LATENCY</span><strong><span class="ticker-num" data-to="45">0</span>ms</strong><small>gaming mode — footsteps before they happen*</small><canvas id="lat-wave" width="600" height="60"></canvas></article>
-    <article class="bento tilt"><span class="b-tag">WEIGHT</span><strong>4.1g</strong><small>per bud, feather stem</small></article>
-    <article class="bento tilt accent"><span class="b-tag">CHARGE</span><strong>10min = 5h*</strong><small>USB-C fast top-up</small></article>
+    <article class="bento tilt"><span class="b-tag">WEIGHT</span><div class="b-detail mono"><span>VS 5.6G GENERIC*</span></div><strong>4.1g</strong><small>per bud, feather stem</small></article>
+    <article class="bento tilt accent"><span class="b-tag">CHARGE</span><div class="b-detail mono"><span>PLUG IN → PLAY</span></div><strong>10min = 5h*</strong><small>USB-C fast top-up</small></article>
   </div>
   <p class="microcopy">*Placeholder design specs for concept review — final numbers confirmed at launch, tested at 50% volume, ANC on.</p>
 </section>
@@ -197,13 +207,18 @@
       <button class="lab-preset" data-pattern="cross">Crosshatch</button>
       <button class="lab-preset" data-pattern="spiral">Spiral</button>
     </div>
-    <canvas id="lab-canvas" width="720" height="520" aria-label="Dot pattern playground"></canvas>
+    <div class="lab-frame">
+      <canvas id="lab-canvas" width="720" height="520" aria-label="Dot pattern playground"></canvas>
+      <svg class="lab-silhouette" viewBox="0 0 360 330" aria-hidden="true"><g fill="none" stroke="rgba(198,241,53,.6)" stroke-width="2.4"><path d="M116 32 C146 32 164 56 162 86 C160 112 146 130 131 142 L126 254 Q125 268 112 268 Q99 268 98 254 L92 140 C76 126 68 106 70 80 C72 52 90 32 116 32Z"/><path d="M244 32 C214 32 196 56 198 86 C200 112 214 130 229 142 L234 254 Q235 268 248 268 Q261 268 262 254 L268 140 C284 126 292 106 290 80 C288 52 270 32 244 32Z"/></g></svg>
+      <span class="lab-frame-tag mono">METABALL BASS FIELD</span>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lab-remap" x="0" y="0" width="720" height="520" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0.333 0.511 0.164 0 0  0.587 0.55 -0.144 0 0  -0.467 0.358 1.115 0 0  0 0 0 1 0"/></filter></defs></svg>
+    </div>
     <div class="lab-controls">
       <label>Noise → Silence <output id="o-noise">35%</output><input type="range" id="lab-noise" min="0" max="100" value="35"></label>
       <label>Dot size <output id="o-dot">6px</output><input type="range" id="lab-dot" min="3" max="16" value="6"></label>
       <label>Energy <output id="o-energy">1.0×</output><input type="range" id="lab-energy" min="0" max="30" value="10"></label>
       <label>Bend the headline <output id="o-bend">0°</output><input type="range" id="lab-bend" min="-14" max="14" value="0"></label>
-      <p class="mono lab-note">FIELD: METABALL BASS · PALETTE: TOXIC</p>
+      <p class="mono lab-note">FIELD: METABALL BASS · PALETTE: VOLT / VIOLET / INK</p>
     </div>
   </div>
   <h3 id="bend-headline">ZIKID ZIKID ZIKID</h3>
@@ -258,21 +273,53 @@
     </div>
     <div class="config-centre">
       <div id="config-bud" aria-hidden="true">
-        <svg viewBox="0 0 360 300" class="cb-svg">
-          <defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop id="cbg1" offset="0" stop-color="#c6f135"/><stop id="cbg2" offset="1" stop-color="#6c3df4"/></linearGradient></defs>
-          <g class="cb-part" data-part="left">
-            <ellipse cx="118" cy="105" rx="52" ry="64" fill="url(#cbg)"/>
-            <path d="M150 78 q34 8 30 34 q-26 12 -44 -6 z" fill="#f2f0ff"/>
-            <rect x="82" y="142" width="32" height="118" rx="16" fill="url(#cbg)" transform="rotate(9 98 200)"/>
-            <circle cx="104" cy="96" r="11" fill="#17102b" class="cb-driver"/>
+        <span class="cb-note cb-note-l mono">11MM DRIVER</span><span class="cb-note cb-note-r mono">4.1G · FEATHER STEM</span>
+        <svg viewBox="0 0 360 330" class="cb-svg">
+          <defs>
+            <!-- shell: solid colourway colour; cbg2 only enters as a narrow
+                 rim-light falloff at the inner edge (gradient vector starts
+                 at 84% of the shell width), never a lime-to-violet stem -->
+            <linearGradient id="cbg" x1="0.84" y1="0" x2="1" y2="0"><stop id="cbg1" offset="0.08" stop-color="#c6f135"/><stop id="cbg2" offset="0.92" stop-color="#6c3df4"/></linearGradient>
+            <linearGradient id="cbshine" x1="0" y1="0" x2="0.52" y2="0.24"><stop offset="0" stop-color="#ffffff" stop-opacity=".34"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="cbtip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f5ff"/><stop offset="1" stop-color="#c9c1e2"/></linearGradient>
+            <linearGradient id="cbcase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1e52"/><stop offset=".42" stop-color="#120c26"/><stop offset="1" stop-color="#06040e"/></linearGradient>
+            <clipPath id="cbwell-l"><ellipse cx="107" cy="244" rx="22" ry="6.5"/></clipPath>
+            <clipPath id="cbwell-r"><ellipse cx="254" cy="244" rx="22" ry="6.5"/></clipPath>
+            <g id="cb-budshape">
+            <path d="M-2 -104 C16 -104 29 -90 28 -68 C27 -48 19 -34 8 -25 L5 92 Q4 104 -5 104 Q-14 104 -15 92 L-17 -27 C-26 -38 -30 -52 -28 -70 C-26 -90 -17 -104 -2 -104 Z" fill="url(#cbg)"/>
+            <path d="M-2 -104 C16 -104 29 -90 28 -68 C27 -48 19 -34 8 -25 L5 92 Q4 104 -5 104 Q-14 104 -15 92 L-17 -27 C-26 -38 -30 -52 -28 -70 C-26 -90 -17 -104 -2 -104 Z" fill="url(#cbshine)"/>
+            <path d="M28 -68 C27 -48 19 -34 8 -25 L6 30 L0 30 L3 -21 C12 -33 19 -48 20 -66 C20 -82 14 -95 5 -102 C19 -98 29 -86 28 -68Z" fill="#17102b" opacity=".13"/>
+            <ellipse cx="-17" cy="-74" rx="6" ry="20" transform="rotate(14 -17 -82)" fill="#fff" opacity=".28"/>
+            <g class="cb-driver">
+              <path d="M22 -66 Q40 -62 45 -46 Q38 -31 22 -36 Q17 -51 22 -66Z" fill="url(#cbg)"/>
+              <path d="M22 -66 Q40 -62 45 -46 Q38 -31 22 -36 Q17 -51 22 -66Z" fill="#17102b" opacity=".16"/>
+              <ellipse cx="42" cy="-44" rx="13.5" ry="9.5" transform="rotate(40 42 -44)" fill="url(#cbtip)"/>
+              <ellipse cx="49" cy="-38" rx="3.6" ry="2.4" transform="rotate(40 49 -38)" fill="#4a3a7a" opacity=".55"/>
+              <ellipse cx="36" cy="-49" rx="5.5" ry="2.6" transform="rotate(40 36 -49)" fill="#fff" opacity=".55"/>
+            </g>
+            <circle cx="-6" cy="64" r="2.6" fill="#8f6bff"/>
+            <circle cx="-6" cy="50" r="1.5" fill="#17102b" opacity=".4"/>
+            <rect x="-17" y="84" width="23" height="6" rx="3" fill="#ddd8ee"/>
+            <rect x="-17" y="84" width="23" height="2" rx="1" fill="#ffffff" opacity=".7"/>
           </g>
-          <g class="cb-part" data-part="right">
-            <ellipse cx="242" cy="105" rx="52" ry="64" fill="url(#cbg)"/>
-            <path d="M210 78 q-34 8 -30 34 q26 12 44 -6 z" fill="#f2f0ff"/>
-            <rect x="246" y="142" width="32" height="118" rx="16" fill="url(#cbg)" transform="rotate(-9 262 200)"/>
-            <circle cx="256" cy="96" r="11" fill="#17102b" class="cb-driver"/>
+          </defs>
+          <ellipse cx="180" cy="320" rx="118" ry="9" fill="#17102b" opacity=".15"/>
+          <g class="cb-part" data-part="left"><use href="#cb-budshape" transform="translate(112 146) rotate(-4)"/></g>
+          <g class="cb-part" data-part="right"><use href="#cb-budshape" transform="translate(248 146) scale(-1 1) rotate(-4)"/></g>
+          <g class="cb-part" data-part="casepart">
+            <path d="M72 252 H288 V284 Q288 316 254 316 H106 Q72 316 72 284 Z" fill="url(#cbcase)"/>
+            <path d="M72 254 Q72 230 108 230 H252 Q288 230 288 254 Q288 262 274 262 H86 Q72 262 72 254Z" fill="#2e2057"/>
+            <path d="M72 254 Q72 230 108 230 H252 Q288 230 288 254" fill="none" stroke="rgba(189,159,255,.38)" stroke-width="1.5"/>
+            <ellipse cx="107" cy="244" rx="22" ry="6.5" fill="#07040f"/>
+            <ellipse cx="254" cy="244" rx="22" ry="6.5" fill="#07040f"/>
+            <g clip-path="url(#cbwell-l)"><rect x="98" y="235" width="17" height="14" rx="4" fill="url(#cbg)"/></g>
+            <g clip-path="url(#cbwell-r)"><rect x="246" y="235" width="17" height="14" rx="4" fill="url(#cbg)"/></g>
+            <path d="M85 244 Q107 253 129 244" fill="none" stroke="rgba(198,241,53,.4)" stroke-width="1.6"/>
+            <path d="M232 244 Q254 253 276 244" fill="none" stroke="rgba(198,241,53,.4)" stroke-width="1.6"/>
+            <rect x="72" y="266" width="216" height="1.6" fill="#ffffff" opacity=".09"/>
+            <text x="180" y="293" text-anchor="middle" fill="#c6f135" font-family="monospace" font-size="13" letter-spacing="7">ZIKID</text>
+            <circle cx="180" cy="305" r="5.5" fill="rgba(198,241,53,.22)"/><circle cx="180" cy="305" r="2.8" fill="#c6f135"/>
           </g>
-          <g class="cb-part" data-part="casepart"><rect x="96" y="250" width="168" height="44" rx="22" fill="#0a0a0f"/><text x="180" y="278" text-anchor="middle" fill="#c6f135" font-family="monospace" font-size="13" letter-spacing="6">ZIKID</text></g>
         </svg>
       </div>
       <div id="config-spec-panel"><strong id="csp-name">Volt</strong><span id="csp-line">Loud world · lime / ink / violet · LED matched</span></div>
@@ -314,8 +361,8 @@
         <tr><td>3</td><td>Latency</td><td>45ms</td><td>180ms</td><td class="up">▲ 4×</td></tr>
         <tr><td>4</td><td>Weight / bud</td><td>4.1g</td><td>5.6g</td><td class="up">▲ lighter</td></tr>
       </table>
-      <p class="microcopy">*Concept targets, honestly labelled. Comparative figures are illustrative until lab-verified.</p>
-      <h3 class="mono">FIRST 60 SECONDS</h3>
+      <p class="microcopy specs-microcopy">*Concept targets, honestly labelled. Comparative figures are illustrative until lab-verified.</p>
+      <h3 class="mono specs-flow-title">FIRST 60 SECONDS</h3>
       <ol class="flow-steps"><li>Open case</li><li>Pair</li><li>Fit test</li><li>ANC on</li><li>First track</li></ol>
     </div>
     <div class="recipe-card">
@@ -372,8 +419,45 @@
 </section>
 
 <footer id="footer">
-  <div class="footer-case" id="footer-case" aria-hidden="true"><div class="fc-lid"></div><div class="fc-body"><span>ZIKID</span></div></div>
+  <div class="footer-case" id="footer-case" aria-hidden="true">
+    <svg class="fcase-svg" viewBox="0 0 340 246">
+      <defs>
+        <linearGradient id="fcaseLid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a6e"/><stop offset="1" stop-color="#17102b"/></linearGradient>
+        <linearGradient id="fcaseBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241647"/><stop offset=".45" stop-color="#0d0a1a"/><stop offset="1" stop-color="#050308"/></linearGradient>
+        <!-- solid volt shell, light falloff only — no violet stem, no egg -->
+        <linearGradient id="fcaseBud" x1="0" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#dcf96a"/><stop offset="1" stop-color="#a9d81f"/></linearGradient>
+        <clipPath id="fwell-l"><ellipse cx="115" cy="150" rx="24" ry="7.5"/></clipPath>
+        <clipPath id="fwell-r"><ellipse cx="225" cy="150" rx="24" ry="7.5"/></clipPath>
+        <g id="fcase-budshape"><path d="M-2 -104 C16 -104 29 -90 28 -68 C27 -48 19 -34 8 -25 L5 92 Q4 104 -5 104 Q-14 104 -15 92 L-17 -27 C-26 -38 -30 -52 -28 -70 C-26 -90 -17 -104 -2 -104 Z" fill="url(#fcaseBud)"/><path d="M28 -68 C27 -48 19 -34 8 -25 L6 30 L0 30 L3 -21 C12 -33 19 -48 20 -66 C20 -82 14 -95 5 -102 C19 -98 29 -86 28 -68Z" fill="#3d5205" opacity=".16"/><ellipse cx="-17" cy="-74" rx="6" ry="20" transform="rotate(14 -17 -82)" fill="#fff" opacity=".3"/><path d="M22 -66 Q40 -62 45 -46 Q38 -31 22 -36 Q17 -51 22 -66Z" fill="#b7e02c"/><ellipse cx="42" cy="-44" rx="13.5" ry="9.5" transform="rotate(40 42 -44)" fill="#f4f1ff"/><ellipse cx="49" cy="-38" rx="3.6" ry="2.4" transform="rotate(40 49 -38)" fill="#4a3a7a" opacity=".5"/><rect x="-17" y="84" width="23" height="6" rx="3" fill="#ddd8ee"/></g>
+      </defs>
+      <ellipse cx="170" cy="234" rx="122" ry="11" fill="#17102b" opacity=".16"/>
+      <g class="fcase-lid">
+        <rect x="58" y="16" width="224" height="100" rx="30" fill="url(#fcaseLid)"/>
+        <rect x="72" y="28" width="196" height="76" rx="24" fill="#1d1438" stroke="rgba(189,159,255,.4)" stroke-width="1.5"/>
+        <ellipse cx="115" cy="66" rx="30" ry="19" fill="rgba(108,61,244,.42)"/>
+        <ellipse cx="225" cy="66" rx="30" ry="19" fill="rgba(108,61,244,.42)"/>
+        <rect x="96" y="110" width="148" height="9" rx="4.5" fill="#4a3a8a"/>
+      </g>
+      <g class="fcase-buds">
+        <use href="#fcase-budshape" transform="translate(118 154) scale(.52) rotate(-3)"/>
+        <use href="#fcase-budshape" transform="translate(222 154) scale(-.52 .52) rotate(-3)"/>
+      </g>
+      <path d="M50 158 H290 V198 Q290 228 258 228 H82 Q50 228 50 198 Z" fill="url(#fcaseBody)"/>
+      <path d="M50 160 Q50 136 88 136 H252 Q290 136 290 160 Q290 168 276 168 H64 Q50 168 50 160Z" fill="#2a1d4d"/>
+      <path d="M50 160 Q50 136 88 136 H252 Q290 136 290 160" fill="none" stroke="rgba(189,159,255,.38)" stroke-width="1.5"/>
+      <ellipse cx="115" cy="150" rx="24" ry="7.5" fill="#07040f"/>
+      <ellipse cx="225" cy="150" rx="24" ry="7.5" fill="#07040f"/>
+      <g clip-path="url(#fwell-l)"><rect x="107" y="140" width="16" height="15" rx="4" fill="url(#fcaseBud)"/></g>
+      <g clip-path="url(#fwell-r)"><rect x="217" y="140" width="16" height="15" rx="4" fill="url(#fcaseBud)"/></g>
+      <path d="M91 150 Q115 160 139 150" fill="none" stroke="rgba(198,241,53,.42)" stroke-width="1.6"/>
+      <path d="M201 150 Q225 160 249 150" fill="none" stroke="rgba(198,241,53,.42)" stroke-width="1.6"/>
+      <rect x="50" y="172" width="240" height="1.6" fill="#ffffff" opacity=".09"/>
+      <text x="170" y="198" text-anchor="middle" fill="#c6f135" font-family="monospace" font-size="15" font-weight="700" letter-spacing="9">ZIKID</text>
+      <circle cx="170" cy="214" r="7" fill="rgba(198,241,53,.25)"/><circle cx="170" cy="214" r="3.4" fill="#c6f135"/>
+    </svg>
+  </div>
   <p class="footer-keep mono">KEEP SCROLLING TO OPEN THE CASE ↓</p>
+  <ul class="footer-spec mono" aria-hidden="true"><li>40H TOTAL*</li><li>−48DB ANC*</li><li>11MM DRIVER</li><li>4.1G PER BUD</li><li>RS 24,990*</li></ul>
   <div class="footer-cols">
     <div><strong class="logo">ZIKID<sup>®</sup></strong><p>Silence, then bass.<br/>Designed in Colombo.</p></div>
     <div><h4>Product</h4><a href="#index">Sound</a><a href="#ring">Colourways</a><a href="#config">Configure</a><a href="#buy">Buy</a></div>

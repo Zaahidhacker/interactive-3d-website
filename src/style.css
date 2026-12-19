@@ -608,7 +608,6 @@ section{padding:clamp(3.6rem,7.5vw,6.8rem) clamp(1.2rem,5vw,4.5rem)}
   .ring-card .rc-bud svg{width:52px;height:auto}
   .ring-card strong{font-size:1.02rem;line-height:1.12}
   .ring-card small{font-size:.56rem;letter-spacing:.12em;line-height:1.55}
-  .ring-card:not([aria-pressed="true"]){opacity:.42!important}
   .ring-card:not([aria-pressed="true"]) strong,.ring-card:not([aria-pressed="true"]) small{opacity:0!important}
   .ring-centre{bottom:-4.3rem;width:100%}
   .gradient-editor{margin-top:1.4rem;gap:.8rem}
@@ -715,3 +714,275 @@ section{padding:clamp(3.6rem,7.5vw,6.8rem) clamp(1.2rem,5vw,4.5rem)}
   #leaderboard th:nth-child(4),#leaderboard td:nth-child(4){width:21%}
   #leaderboard th:nth-child(5),#leaderboard td:nth-child(5){width:22%}
 }
+
+/* ================================================================
+   ROUND 2 PASS 2 — worker B2: hero noise, SVG glyph, staging
+   (index.html + style.css only; JS hooks preserved)
+   ================================================================ */
+
+/* ---------- (1) hero dot-field: quiet, ink-toned, masked fade ----------
+   Canvas colours are JS-painted; CSS does the quieting: low opacity,
+   desaturated + softened, and a mask that fades the field out behind
+   the product/headline centre and toward the floor. */
+#dotfield{
+  opacity:.16;
+  filter:saturate(.4) brightness(.92) blur(.7px);
+  -webkit-mask-image:radial-gradient(78% 82% at 58% 42%,transparent 16%,rgba(0,0,0,.5) 54%,#000 88%),linear-gradient(180deg,#000 52%,transparent 97%);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(78% 82% at 58% 42%,transparent 16%,rgba(0,0,0,.5) 54%,#000 88%),linear-gradient(180deg,#000 52%,transparent 97%);
+  mask-composite:intersect;
+}
+.hero-glow{opacity:.75}
+
+/* ---------- (2) hero staging: clear zones, smaller dial ---------- */
+.float-card{min-width:94px;padding:.65rem .85rem;border-radius:16px}
+.float-card strong{font-size:1.18rem}
+.fc1{top:12.5%;right:3.2%}
+.fc3{bottom:25%;right:19.5%}
+.fc4{bottom:12.5%;left:35.5%}              /* FIT: empty centre-left floor, off the gizmo */
+.fc2{bottom:12.5%;left:44.5%;top:auto}     /* ANC: below stems, left of case */
+@media(max-width:1180px){.fc2{display:none}}
+@media(min-width:1181px){.fc2{display:flex}}
+#gizmo{width:56px;height:56px;bottom:5.6rem;opacity:.88}
+#dial-panel{width:224px;bottom:4.4rem;padding:.85rem .95rem;background:rgba(13,8,25,.78)}
+#dial-panel label{margin:.45rem 0;font-size:.78rem}
+.dial-head{margin-bottom:.55rem}
+.fx-row{margin-top:.55rem}
+.fx-row .chip{padding:.3rem .6rem;font-size:.72rem;min-height:36px}
+.dial-note{margin-top:.5rem}
+.hotspot::after{inset:14px;box-shadow:0 0 0 0 rgba(198,241,53,.4)}
+.scroll-hint{bottom:1.35rem}
+
+/* ---------- (3) SVG glyph de-owled + ring legibility ----------
+   JS budSVG (ring/circle/fade/index poses) still draws a black-dot
+   "eye" + white bowtie tip; CSS removes the eye, tones the tip to a
+   shaded silicone, and enlarges the glyph on ring cards. The config
+   pair is redrawn in index.html to the 3D silhouette. */
+.rc-bud svg{width:106px;height:auto}
+.rc-bud svg circle,.circle-item svg circle,.fade-tile svg circle,#index-emoji svg circle{display:none}
+.rc-bud svg path,.circle-item svg path,.fade-tile svg path{fill:rgba(244,241,255,.88)}
+.circle-item svg{width:66px;height:auto}
+.fade-tile svg{width:40px;height:auto}
+.config-centre{background:radial-gradient(72% 62% at 50% 36%,#f4f0ff,#fff 78%)}
+.cb-svg{width:min(380px,88vw)}
+#config-bud{height:auto;min-height:300px}
+
+/* ring: narrower cards = less neighbour overlap; deep scrim + name
+   pill so Midnight/Toxic side names survive translucency */
+.ring-card{width:198px;height:292px;margin:-146px 0 0 -99px;padding:1.2rem .9rem 1.35rem;box-shadow:0 30px 70px rgba(23,16,43,.35),inset 0 0 0 1.5px rgba(255,255,255,.28)}
+.ring-card::before{height:74%;background:linear-gradient(180deg,transparent,rgba(10,10,15,.42) 45%,rgba(10,10,15,.82))}
+.ring-card strong{background:rgba(10,10,15,.52);padding:.22rem .85rem;border-radius:999px;font-size:1.3rem;text-shadow:0 1px 8px rgba(0,0,0,.45);backdrop-filter:blur(4px)}
+.ring-card small{text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.ring-card:not([aria-pressed="true"]){filter:saturate(.92) brightness(1.03)}
+
+/* ---------- (4) sparkles: out of the text, under the content ---------- */
+.doodle-spark{z-index:0;opacity:.78}
+.doodle-spark svg{width:26px;height:26px}
+#bento .bento-grid,#buy .buy-grid,#gallery #profile-grid,#config .config-triptych{position:relative;z-index:1}
+#bento .doodle-spark{left:auto!important;right:3.5%;top:3.1rem!important}
+#buy .doodle-spark{left:auto!important;right:4%;top:2.6rem!important}
+#gallery .doodle-spark{left:auto!important;right:5%;top:2.4rem!important}
+#config .doodle-spark{left:auto!important;right:3.5%;top:2.8rem!important}
+#finder .doodle-spark{opacity:.5}
+
+/* ---------- (5) lab: volt/violet/ink field with a readable form ----------
+   JS paints teal mid-tones; an SVG feColorMatrix (in index.html)
+   remaps teal -> violet while volt/violet/ink pass through exact.
+   A bud-pair silhouette outline over the field gives it form. */
+.lab-frame{position:relative;border-radius:24px;overflow:hidden;border:1.5px solid #2c2c38;background:#07040f}
+.lab-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(85% 85% at 50% 45%,transparent 55%,rgba(7,4,15,.55));z-index:2}
+#lab-canvas{width:100%;height:auto;display:block;border:none;border-radius:0;filter:url(#lab-remap) saturate(1.06)}
+.lab-silhouette{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(47%,330px);height:auto;pointer-events:none;z-index:1;filter:drop-shadow(0 0 14px rgba(198,241,53,.28))}
+.lab-frame-tag{position:absolute;left:1rem;top:.9rem;z-index:3;color:#e9e6ff;background:rgba(10,10,15,.62);border:1px solid rgba(189,159,255,.4);padding:.32rem .7rem;border-radius:999px;letter-spacing:.16em;backdrop-filter:blur(6px)}
+
+/* ---------- (6) footer case: SVG open lid with depth ---------- */
+#footer{padding-top:3.4rem}
+.footer-case{width:min(330px,74vw);margin:0 auto .6rem;perspective:none}
+.fcase-svg{width:100%;height:auto;display:block;overflow:visible}
+.fcase-lid{transform-box:fill-box;transform-origin:50% 100%;transform:translateY(30px) scaleY(.5);opacity:.94;transition:transform 1.15s var(--ease),opacity 1.15s var(--ease)}
+#footer.open .fcase-lid{transform:none;opacity:1}
+.fcase-buds{transform:translateY(16px);opacity:0;transition:transform 1s var(--ease) .18s,opacity .8s var(--ease) .18s}
+#footer.open .fcase-buds{transform:none;opacity:1}
+.footer-keep{margin-bottom:2.8rem}
+@media(prefers-reduced-motion:reduce){.fcase-lid,.fcase-buds{transition:none}}
+
+/* ---------- (7) XY pad labels: inside the pad, never clipped ---------- */
+#xy-pad{overflow:hidden}
+.xy-x,.xy-y{pointer-events:none;z-index:1;background:rgba(255,255,255,.88);padding:.18rem .55rem;border-radius:999px;font-size:.62rem;letter-spacing:.12em;color:#454550;white-space:nowrap}
+.xy-x{bottom:.55rem}
+.xy-y{left:.55rem;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;transform-origin:center}
+.config-right h3{padding-left:.1rem}
+
+/* ---------- mobile staging trims ---------- */
+@media(max-width:760px){
+  #dotfield{opacity:.13}
+  .stage-tools button{padding:.38rem .68rem;font-size:.7rem;min-height:36px;background:rgba(13,8,25,.58)}
+  .ring-card{width:142px;height:208px;margin:-104px 0 0 -71px}
+  .ring-card .rc-bud svg{width:60px}
+  .ring-card strong{font-size:1rem;padding:.16rem .6rem}
+  #bento .doodle-spark{right:1rem;top:2.1rem!important}
+  #buy .doodle-spark{right:1rem;top:2rem!important}
+  #gallery .doodle-spark{right:1.1rem;top:1.9rem!important}
+  #config .doodle-spark{right:1rem;top:2rem!important}
+  .lab-silhouette{width:min(58%,270px)}
+  .lab-frame-tag{font-size:.6rem;left:.7rem;top:.7rem}
+  #config-bud{min-height:250px}
+  .footer-case{width:min(290px,78vw)}
+}
+
+/* B2 pass-2 correction: desktop dial width must not shrink the
+   mobile bottom-sheet; keep stage tools clear above it */
+#dotfield{opacity:.19}
+@media(max-width:760px){
+  #dotfield{opacity:.14}
+  #dial-panel{width:auto;bottom:0;padding:.85rem 1.15rem calc(.9rem + env(safe-area-inset-bottom))}
+  .stage-tools{bottom:calc(13.4rem + env(safe-area-inset-bottom))}
+  #hero:has(#dial-more-toggle:checked) .stage-tools{bottom:calc(20.2rem + env(safe-area-inset-bottom))}
+}
+
+/* B2 iteration: tone the JS ring glyph tip (no eyeball), lab fallback */
+.rc-bud svg{width:92px}
+.rc-bud svg path,.circle-item svg path,.fade-tile svg path{fill:rgba(233,230,255,.62);stroke:rgba(23,16,43,.16)}
+.rc-bud svg ellipse[fill="#241647"],.circle-item svg ellipse[fill="#241647"],.fade-tile svg ellipse[fill="#241647"]{fill:rgba(58,47,94,.6);transform:scale(.72);transform-box:fill-box;transform-origin:center}
+@media(max-width:760px){.ring-card .rc-bud svg{width:54px}}
+
+/* ================================================================
+   ROUND 2 PASS 3 — worker B3: de-cartoon product, density,
+   headline variation, tunnel ghost mask, specs collision
+   (index.html + style.css only; JS hooks preserved)
+   ================================================================ */
+
+/* ---------- headline formula variation ----------
+   Was: serif + italic violet accent in every chapter. Now each
+   chapter gets its own accent treatment; ring (volt underline),
+   gallery (volt highlight), bento (sans caps) and tunnel (volt
+   italic) keep theirs. */
+#finder h2 em{background:var(--ink);color:var(--volt);padding:0 .16em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#lab h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--volt)}
+@supports not (-webkit-text-stroke:2px black){#lab h2 em{color:var(--volt)}}
+#config h2 em{color:var(--ink);box-shadow:inset 0 -.16em 0 var(--volt)}
+#specs h2 em{color:var(--ink);text-decoration:line-through;text-decoration-color:var(--violet);text-decoration-thickness:.07em;text-underline-offset:.08em}
+#buy h2 em{background:var(--lilac);color:var(--ink);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#editorial h2 em{font-style:normal;color:var(--volt)}
+
+/* ---------- finder density: dot field + use-case rail ---------- */
+#finder{
+  padding-top:clamp(3.4rem,6vw,5.2rem);
+  background:
+    radial-gradient(rgba(108,61,244,.14) 1.2px,transparent 1.7px),
+    linear-gradient(180deg,#fff,#f1ecff);
+  background-size:26px 26px,100% 100%;
+}
+#finder h2{margin-bottom:1.7rem}
+.fit-rail{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;max-width:980px;margin:2.1rem auto 0;text-align:left}
+.fit-card{background:rgba(255,255,255,.78);border:1.5px solid rgba(23,16,43,.14);border-radius:22px;padding:1.15rem 1.25rem;display:flex;flex-direction:column;gap:.32rem;box-shadow:0 14px 36px rgba(23,16,43,.07);backdrop-filter:blur(6px)}
+.fit-card .mono{color:var(--violet);letter-spacing:.18em}
+.fit-card strong{font-size:1.14rem;letter-spacing:-.01em}
+.fit-card small{color:var(--muted);line-height:1.45}
+#finder .spec-row{margin-top:2.1rem}
+
+/* ---------- index density: per-word meta + readout + grid ---------- */
+#index{background-image:linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:25% 100%}
+.index-list li{gap:1.1rem}
+.idx-meta{margin-left:auto;font-family:var(--mono);font-size:.72rem;font-weight:400;letter-spacing:.2em;color:#8f8fa3;align-self:center;padding-right:.4rem}
+.index-list li.active .idx-meta{color:var(--volt)}
+.index-readout{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:1rem;margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid rgba(255,255,255,.16);color:#a99fd6;letter-spacing:.14em}
+.index-readout strong{color:#fff;font-size:.95rem;margin-right:.35rem}
+
+/* ---------- tunnel: ghost-word mask + density ----------
+   JS fades title-overlap words to x0.14, but they still ghost
+   through the headline. A dark radial halo behind the title
+   (above the word scene, below the text) masks them out while
+   words outside the halo stay legible. */
+.tunnel-pin::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 42%,transparent 0 116px,rgba(189,159,255,.08) 117px 118px);
+  -webkit-mask-image:radial-gradient(72% 68% at 50% 42%,#000 30%,transparent 82%);
+  mask-image:radial-gradient(72% 68% at 50% 42%,#000 30%,transparent 82%)}
+#tunnel-scene{z-index:1}
+.tunnel-title{isolation:isolate;padding:1rem 2.2rem}
+.tunnel-title::before{content:"";position:absolute;inset:-12% -7%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(7,4,15,.96) 52%,rgba(7,4,15,.72) 76%,transparent 100%);
+  filter:blur(7px)}
+#tunnel .eyebrow{background:rgba(7,4,15,.78);padding:.42rem .95rem;border-radius:999px;border:1px solid rgba(189,159,255,.28)}
+.tunnel-side{position:absolute;z-index:2;top:50%;transform:translateY(-50%);color:#8f83c4;letter-spacing:.18em;line-height:1.9;pointer-events:none}
+.tunnel-side-l{left:clamp(1.2rem,4vw,4rem);border-left:2px solid var(--volt);padding-left:1rem}
+.tunnel-side-r{right:clamp(1.2rem,4vw,4rem);text-align:right;border-right:2px solid var(--violet);padding-right:1rem}
+.tunnel-db{position:absolute;z-index:2;left:clamp(1.2rem,4vw,4rem);bottom:2.6rem;display:flex;flex-direction:column;gap:.55rem;color:#6f639f;letter-spacing:.16em;pointer-events:none}
+.tunnel-db span{border-left:1px solid rgba(189,159,255,.4);padding-left:.7rem}
+
+/* ---------- bento density: lede + in-card detail ---------- */
+.bento-lede{position:absolute;top:clamp(4.4rem,8vw,7rem);right:clamp(1.2rem,5vw,4.5rem);width:min(350px,32vw);color:var(--muted);font-size:1.04rem;line-height:1.6}
+.bento{justify-content:flex-start}
+.bento>strong{margin-top:auto}
+.b-detail{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;letter-spacing:.14em;color:var(--muted)}
+.b-detail span{border:1.5px solid var(--line);border-radius:999px;padding:.34rem .75rem;background:#fff}
+.b-detail-dark span{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.07);color:#e6e1fb}
+.bento.accent .b-detail{color:rgba(10,10,15,.72)}
+.bento.accent .b-detail span{border-color:rgba(10,10,15,.3);background:rgba(255,255,255,.35)}
+.b-bars{display:flex;align-items:flex-end;gap:6px;height:64px;margin-top:1.1rem}
+.b-bars i{flex:0 0 16px;border-radius:5px 5px 2px 2px;background:var(--violet)}
+.b-bars i:nth-child(1){height:22%;opacity:.3}.b-bars i:nth-child(2){height:42%;opacity:.5}
+.b-bars i:nth-child(3){height:62%;opacity:.7}.b-bars i:nth-child(4){height:82%;opacity:.88}
+.b-bars i:nth-child(5){height:100%;background:var(--ink)}
+.b-rings{width:74px;height:74px;margin-top:1rem;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 17%,var(--volt) 18% 30%,#fff 31% 46%,var(--violet) 47% 60%,#fff 61% 76%,rgba(108,61,244,.35) 77% 88%,transparent 89%)}
+
+/* ---------- config centre: stage grid + annotations ---------- */
+.config-centre{position:relative;background:
+  radial-gradient(rgba(108,61,244,.13) 1.2px,transparent 1.7px),
+  radial-gradient(72% 62% at 50% 36%,#f4f0ff,#fff 78%);
+  background-size:24px 24px,100% 100%}
+.cb-note{position:absolute;top:16%;color:var(--muted);letter-spacing:.16em;border-bottom:1.5px solid var(--volt);padding-bottom:.35rem;pointer-events:none}
+.cb-note-l{left:1.4rem}.cb-note-r{right:1.4rem}
+
+/* ---------- specs: microcopy / FIRST 60 SECONDS collision ---------- */
+.specs-microcopy{margin-top:1.1rem;line-height:1.55}
+#specs .specs-flow-title{margin-top:2.4rem;margin-bottom:.9rem}
+#specs .flow-steps{margin-top:.2rem}
+
+/* ---------- footer density ---------- */
+#footer{background:linear-gradient(180deg,#f6f1ff,#e9e0ff 52%,#fff);padding-top:3rem}
+.footer-case{width:min(360px,82vw)}
+.footer-keep{margin-bottom:1.5rem}
+.footer-spec{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.2rem;color:#55555f;letter-spacing:.16em;margin-bottom:2.9rem}
+
+/* ---------- mobile trims ---------- */
+@media(max-width:900px){
+  .bento-lede{position:static;width:auto;max-width:56ch;margin:-.6rem 0 1.7rem}
+  .tunnel-side,.tunnel-db{display:none}
+}
+@media(max-width:760px){
+  .fit-rail{grid-template-columns:1fr;gap:.65rem;margin-top:1.6rem}
+  .fit-card{padding:.95rem 1.1rem;border-radius:18px}
+  .idx-meta{display:none}
+  .index-readout{grid-template-columns:repeat(3,1fr);font-size:.62rem}
+  .index-readout strong{display:block;margin:0 0 .2rem}
+  .tunnel-title{padding:.7rem .5rem}
+  .tunnel-title::before{inset:-8% -16%}
+  .cb-note{display:none}
+  .b-bars{height:48px}
+  .b-rings{width:58px;height:58px}
+  .footer-spec{gap:.55rem 1.3rem;font-size:.64rem}
+  /* gradient-stop handles: fully inside the track, never clipped */
+  .gradient-editor{padding-inline:.45rem}
+  #grad-track{margin-inline:8px}
+  .grad-stop{width:30px;height:30px}
+}
+
+/* B3 iteration from screenshot inspection */
+#finder h2 em{display:inline-block;transform:rotate(-1.5deg);padding:.02em .14em;line-height:1.04}
+.index-list li{border-bottom:1px solid rgba(255,255,255,.07);padding-block:.05em}
+.b-chargebar{display:flex;gap:6px;margin-top:1.6rem;max-width:420px}
+.b-chargebar i{display:block;height:14px;border-radius:999px}
+.b-chargebar .bcb-buds{flex:0 0 25%;background:var(--volt)}
+.b-chargebar .bcb-case{flex:1;background:rgba(189,159,255,.55)}
+.b-charge-note{margin-top:.7rem;color:#b9b3d6;letter-spacing:.14em}
+.fcase-lid{transition:transform .8s var(--ease),opacity .8s var(--ease)}
+.fcase-buds{transition:transform .55s var(--ease) .05s,opacity .45s var(--ease) .05s}
+.tunnel-db{bottom:4.4rem}
+@media(max-width:900px){
+  .tunnel-db{display:flex;flex-direction:row;left:50%;right:auto;bottom:5.6rem;transform:translateX(-50%);gap:1.1rem;white-space:nowrap}
+  .tunnel-db span{border-left:none;border-top:1px solid rgba(189,159,255,.4);padding:.45rem 0 0}
+}
+@media(max-width:760px){#finder .doodle-spark{display:none}}
+@media(max-width:760px){.batt-ring{width:118px;height:118px;right:-38px;top:-38px;opacity:.55}}

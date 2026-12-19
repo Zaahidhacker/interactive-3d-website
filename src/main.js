@@ -9,9 +9,30 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 if (reduced) gsap.defaults({ duration: 0, ease: 'none' })
 const fmtRs = n => 'Rs ' + Math.round(n).toLocaleString('en-US') + '*'
 const signed = v => (v >= 0 ? '+' : '') + v
-/* inline SVG bud glyph — replaces every emoji the JS used to inject */
-const budSVG = (c1 = '#c6f135', c2 = '#6c3df4', size = 64) =>
-  `<svg viewBox="0 0 80 100" width="${size}" height="${size * 1.25}" aria-hidden="true" focusable="false"><defs><linearGradient id="bg${c1.slice(1)}${c2.slice(1)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><ellipse cx="35" cy="33" rx="26" ry="31" fill="url(#bg${c1.slice(1)}${c2.slice(1)})"/><path d="M50 18 q16 4 14 16 q-12 6 -21 -3 z" fill="#f2f0ff"/><rect x="21" y="52" width="17" height="44" rx="8.5" fill="url(#bg${c1.slice(1)}${c2.slice(1)})" transform="rotate(8 27 73)"/><circle cx="30" cy="30" r="5.5" fill="#17102b"/></svg>`
+/* inline SVG bud glyph — replaces every emoji the JS used to inject.
+   C3 redraw from the config pair's path proportions (#cb-budshape in
+   index.html: head ~84 wide, stem ~26 wide, 236 tall), then flattened
+   and slimmed further: head 90x94 (wider than tall), stem 22 wide
+   running 56% of the 224-unit height. The silicone tip is a small
+   elongated ellipse angled off the inner face, tinted from the shell
+   colour (c1 lightened 22%) — no white ball, and NO dark bore/pupil
+   ellipse at all (that bore was the "eyeball" in ring/circle/fade).
+   Shell is a pale tint of c1->c2 so the silhouette reads on the
+   saturated colourway gradients it sits on; tip + stem band carry the
+   saturated shell/accent colours. Inline style fills defeat the legacy
+   CSS path-fill hacks in style.css (.rc-bud svg path{fill:lilac}). */
+let budUid = 0
+const mixHex = (hex, target, amt) => {
+  const parse = h => { h = String(h).replace('#', ''); if (h.length === 3) h = [...h].map(c => c + c).join(''); const n = parseInt(h, 16); return Number.isNaN(n) ? null : [n >> 16 & 255, n >> 8 & 255, n & 255] }
+  const a = parse(hex), b = parse(target); if (!a || !b) return hex
+  return '#' + a.map((v, i) => Math.round(v + (b[i] - v) * amt).toString(16).padStart(2, '0')).join('')
+}
+const budSVG = (c1 = '#c6f135', c2 = '#6c3df4', size = 64) => {
+  const gid = `bg${++budUid}`
+  const shell1 = mixHex(c1, '#ffffff', 0.56), shell2 = mixHex(c2, '#ffffff', 0.36)
+  const tip = mixHex(c1, '#ffffff', 0.22), tipNeck = mixHex(c1, '#17102b', 0.12)
+  return `<svg viewBox="-52 -114 120 240" width="${size}" height="${Math.round(size * 2)}" aria-hidden="true" focusable="false"><defs><linearGradient id="${gid}" x1="0" y1="0" x2=".38" y2="1"><stop offset="0" stop-color="${shell1}"/><stop offset="1" stop-color="${shell2}"/></linearGradient></defs><path d="M0 -100 C29 -100 46 -84 44 -58 C42 -35 28 -18 12 -6 L7 104 Q6 118 -4 118 Q-14 118 -15 104 L-19 -8 C-35 -20 -45 -37 -43 -62 C-41 -86 -26 -100 0 -100 Z" style="fill:url(#${gid});stroke:rgba(23,16,43,.22);stroke-width:2"/><path d="M44 -58 C42 -35 28 -18 12 -6 L10 30 L1 30 L6 -12 C19 -26 30 -41 32 -60 C33 -77 26 -91 15 -97 C31 -92 45 -79 44 -58Z" style="fill:#17102b;opacity:.13;stroke:none"/><ellipse cx="-17" cy="-80" rx="8" ry="19" transform="rotate(16 -17 -80)" fill="#ffffff" opacity=".38"/><path d="M30 -64 Q45 -61 50 -48 Q43 -35 29 -40 Q24 -53 30 -64Z" style="fill:${tipNeck};opacity:.9;stroke:none"/><ellipse cx="51" cy="-44" rx="14" ry="9.5" transform="rotate(40 50 -44)" fill="${tip}" stroke="rgba(23,16,43,.26)" stroke-width="1.6"/><ellipse cx="45" cy="-49" rx="5" ry="2.6" transform="rotate(40 45 -49)" fill="#ffffff" opacity=".45"/><ellipse cx="-4" cy="68" rx="2" ry="3" fill="rgba(23,16,43,.4)"/><rect x="-14.5" y="90" width="20" height="6.5" rx="3.25" fill="${c2}" opacity=".88"/></svg>`
+}
 const initials = name => name.split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase()
 
 /* Real perf gating: a gated loop only runs rAF while its canvas is on
@@ -100,6 +121,10 @@ function syncConfig() {
     card.setAttribute('aria-pressed', String(name === current.name))
     card.setAttribute('aria-label', `Colourway ${name}${name === current.name ? ' (selected)' : ''}`)
   })
+  const stageEl = $('#stage')
+  if (stageEl) stageEl.setAttribute('aria-label', `Interactive 3D Zikid earbuds in ${current.name}. Drag to spin, or focus here and use left and right arrow keys to rotate, up and down to tilt, Home to reset the view.`)
+  const ringStageEl = $('#ring-stage')
+  if (ringStageEl) ringStageEl.setAttribute('aria-label', `Colourway ring. Drag to spin, or focus here and use left and right arrow keys to move between colourways. ${current.name} is selected.`)
 }
 
 /* ---------- 3D stage ---------- */
@@ -213,11 +238,13 @@ function drawDots() {
   if (df.width !== cw || df.height !== ch) { df.width = cw; df.height = ch }
   const w = df.width, h = df.height
   dfx.clearRect(0, 0, w, h)
-  const gap = 15
+  const gap = 17
   for (let y = gap; y < h; y += gap) for (let x = gap; x < w; x += gap) {
     const v = Math.sin(x * 0.014 + dfT) * Math.cos(y * 0.017 - dfT * 0.8)
-    const r = Math.max(0.4, (v + 1) * 1.9)
-    dfx.fillStyle = v > 0.55 ? 'rgba(198,241,53,.85)' : 'rgba(189,159,255,.5)'
+    const r = Math.max(0.35, (v + 1) * 1.25)
+    /* quiet backdrop: the field supports the product, it is not a
+       checkerboard competing with the headline (critic deduction 2) */
+    dfx.fillStyle = v > 0.55 ? 'rgba(198,241,53,.34)' : 'rgba(189,159,255,.26)'
     dfx.beginPath(); dfx.arc(x, y, r, 0, 7); dfx.fill()
   }
   dfT += 0.016 * state.energy
@@ -228,7 +255,7 @@ const dotLoop = gatedLoop(df, drawDots)
 addEventListener('scroll', () => {
   const p = scrollY / (document.body.scrollHeight - innerHeight)
   $('#progress').style.width = p * 100 + '%'
-  $('#buy-pill').classList.toggle('show', scrollY > innerHeight * 0.75)
+  $('#buy-pill').classList.toggle('show', scrollY > innerHeight * 0.32) /* C3: earlier — occlusion logic below, not the show gate, keeps it off content */
 }, { passive: true })
 /* Chapter counter — deterministic midpoint rule, not IO entry order:
    the chapter is the LAST section (in DOM order) whose top has crossed
@@ -331,7 +358,7 @@ const POSE_GLYPH = {
   bass: '<svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><rect x="14" y="38" width="10" height="24" rx="5" fill="#17102b"/><rect x="32" y="26" width="10" height="48" rx="5" fill="#17102b"/><rect x="50" y="14" width="10" height="72" rx="5" fill="#fff"/><rect x="68" y="30" width="10" height="40" rx="5" fill="#17102b"/></svg>',
   calls: '<svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><circle cx="50" cy="50" r="10" fill="#fff"/><path d="M32 32 a26 26 0 0 0 0 36 M68 32 a26 26 0 0 1 0 36 M22 22 a40 40 0 0 0 0 56 M78 22 a40 40 0 0 1 0 56" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>',
   battery: '<svg viewBox="0 0 100 100" width="92" height="92" aria-hidden="true"><rect x="12" y="32" width="66" height="36" rx="10" fill="none" stroke="#17102b" stroke-width="6"/><rect x="18" y="38" width="44" height="24" rx="5" fill="#17102b"/><rect x="82" y="43" width="7" height="14" rx="3" fill="#17102b"/></svg>',
-  fit: budSVG('#ffffff', '#ffd3e0', 74)
+  fit: budSVG('#ff5c8a', '#ff9e3d', 66)
 }
 const POSES = {
   anc: ['<strong>ANC</strong> — adaptive silence that reads the room 48,000 times a second.*', 'radial-gradient(circle at 32% 30%,#8f6bff,#6c3df4 55%,#2a1470)'],
@@ -348,20 +375,22 @@ function setPose(key) {
   const orbGlyph = $('#index-emoji'); if (orbGlyph) orbGlyph.innerHTML = POSE_GLYPH[key]
   $('#index-copy').innerHTML = copy
 }
-let indexHover = false
+let indexHover = false, indexFocus = false
 $$('.index-list li').forEach(li => {
   li.tabIndex = 0; li.setAttribute('role', 'button')
+  li.setAttribute('aria-label', `${li.textContent.trim()} — show feature`)
   li.addEventListener('pointerenter', () => { indexHover = true; setPose(li.dataset.pose) })
   li.addEventListener('pointerleave', () => indexHover = false)
   li.addEventListener('click', () => setPose(li.dataset.pose))
-  li.addEventListener('focus', () => setPose(li.dataset.pose))
+  li.addEventListener('focus', () => { indexFocus = true; setPose(li.dataset.pose) })
+  li.addEventListener('blur', () => indexFocus = false)
   li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPose(li.dataset.pose) } })
 })
 setPose('anc')
 ScrollTrigger.create({
   trigger: '#index', start: 'top 60%', end: 'bottom 40%',
   onUpdate: s => {
-    if (indexHover) return
+    if (indexHover || indexFocus) return
     const keys = Object.keys(POSES)
     setPose(keys[Math.min(keys.length - 1, Math.floor(s.progress * keys.length))])
   }
@@ -398,29 +427,74 @@ const scene = $('#tunnel-scene')
 const slabs = tunnelWords.map((w, i) => {
   const el = document.createElement('div')
   el.className = 'tunnel-word'; el.textContent = w
-  el.style.fontSize = (2 + (i % 4)) + 'rem'
+  el.style.pointerEvents = 'none'
   scene.appendChild(el); return el
 })
+/* Word sizes are set per breakpoint and measured once (offsetWidth is the
+   unscaled layout width); setTunnel then works in px against measured UI
+   rects instead of vw/vh guesses that let words hit the controls. */
+let tunnelMobile = null, tunnelSizes = []
+function sizeTunnelWords() {
+  const mobile = innerWidth < 760
+  if (mobile === tunnelMobile && tunnelSizes.length) return
+  tunnelMobile = mobile
+  slabs.forEach((el, i) => {
+    el.style.fontSize = (mobile ? 1.05 + (i % 4) * 0.3 : 1.6 + (i % 4) * 0.55) + 'rem'
+  })
+  tunnelSizes = slabs.map(el => [el.offsetWidth, el.offsetHeight])
+}
+let tunnelP = reduced ? 0.45 : 0
 function setTunnel(p) {
-  /* at most 5 words legible at once: words outside the depth window
-     [0.08, 0.72] are fully faded, and the ring radius keeps them clear
-     of the centred title instead of piling behind it */
+  tunnelP = p
+  sizeTunnelWords()
+  /* --- read phase: every rect before any style write --- */
+  const sr = scene.getBoundingClientRect()
+  const rel = el => { const r = el?.getBoundingClientRect(); return r ? { left: r.left - sr.left, right: r.right - sr.left, top: r.top - sr.top, bottom: r.bottom - sr.top } : null }
+  const title = rel($('.tunnel-title'))
+  const scrubR = rel($('.scrub-label'))
+  const specR = rel($('.tunnel-spec'))
+  const W = sr.width, H = sr.height
+  /* hard fence: no word's bottom edge enters the scrub/spec control band */
+  const controlTop = Math.min(scrubR?.top ?? H, specR?.top ?? H) - 18
+  const mobile = tunnelMobile
+  /* depth window caps legible words: ~5 desktop, ~4 on phones */
+  const winIn = 0.1, winOut = mobile ? 0.54 : 0.62
   slabs.forEach((el, i) => {
     const depth = ((i / slabs.length) + p) % 1
-    const scale = 0.25 + depth * 2.1
-    const angle = i * 137.5
-    const rad = 16 + (1 - depth) * 30
-    el.style.transform = `translate(-50%,-50%) translate(${Math.cos(angle) * rad}vw,${Math.sin(angle) * rad * 0.62}vh) scale(${scale}) rotate(${(i % 2 ? -1 : 1) * depth * 18}deg)`
-    const fadeIn = Math.min(1, Math.max(0, (depth - 0.08) / 0.14))
-    const fadeOut = Math.min(1, Math.max(0, (0.72 - depth) / 0.16))
-    el.style.opacity = Math.min(fadeIn, fadeOut) * (1 - p * 0.45) * 0.92
-    el.style.visibility = el.style.opacity <= 0.01 ? 'hidden' : 'visible'
-    el.style.color = depth > 0.55 ? '#c6f135' : '#6a55b8'
+    const fadeIn = Math.min(1, Math.max(0, (depth - winIn) / 0.13))
+    const fadeOut = Math.min(1, Math.max(0, (winOut - depth) / 0.13))
+    let opacity = Math.min(fadeIn, fadeOut) * (1 - p * 0.4) * 0.88
+    if (opacity <= 0.01) { el.style.opacity = 0; el.style.visibility = 'hidden'; return }
+    const scale = 0.55 + depth * 0.95 // capped at 1.5 (was 2.35)
+    const angle = i * 137.5 * Math.PI / 180
+    const radX = (0.17 + (1 - depth) * 0.23) * W
+    const radY = (0.07 + (1 - depth) * 0.17) * H
+    const [ow, oh] = tunnelSizes[i] || [120, 40]
+    const halfW = ow * scale * 0.54, halfH = oh * scale * 0.62 // rotation allowance
+    /* ring centre sits above the title so the bottom arc stays high */
+    let cx = W / 2 + Math.cos(angle) * radX
+    let cy = H * 0.37 + Math.sin(angle) * radY
+    const rawX = cx, rawY = cy
+    cx = Math.max(halfW + 10, Math.min(W - halfW - 10, cx)) // never clip viewport edges
+    cy = Math.max(halfH + 66, Math.min(controlTop - halfH - 4, cy)) // below chrome, above controls
+    /* fade words the fence had to shove, and any word behind the title */
+    const shoved = Math.hypot(cx - rawX, cy - rawY)
+    if (shoved > 24) opacity *= Math.max(0.12, 1 - (shoved - 24) / 160)
+    /* C3: ghost words behind/near the title (incl. the eyebrow band above
+       it) fade to near-invisible — x0.035, was x0.14 and still legible
+       behind "Nothing comes out." in pass-2 shots. Wider fence too. */
+    if (title && cx + halfW > title.left - 30 && cx - halfW < title.right + 30 &&
+        cy + halfH > title.top - 72 && cy - halfH < title.bottom + 26) opacity *= 0.035
+    el.style.transform = `translate(-50%,-50%) translate(${Math.round(cx - W / 2)}px,${Math.round(cy - H / 2)}px) scale(${scale.toFixed(3)}) rotate(${((i % 2 ? -1 : 1) * depth * 10).toFixed(1)}deg)`
+    el.style.opacity = opacity.toFixed(3)
+    el.style.visibility = opacity <= 0.01 ? 'hidden' : 'visible'
+    el.style.color = depth > 0.42 ? '#c6f135' : '#a794f0'
   })
   gsap.set('.tunnel-title', { scale: reduced ? 1 : 0.97 + p * 0.1, opacity: 1 })
   const scrub = $('#tunnel-scrub'); if (scrub) scrub.value = Math.round(p * 100)
 }
-setTunnel(reduced ? 0.45 : 0)
+setTunnel(tunnelP)
+addEventListener('resize', () => { tunnelMobile = null; setTunnel(tunnelP) })
 if (!reduced) ScrollTrigger.create({
   trigger: '#tunnel', start: 'top top', end: '+=140%', pin: true, scrub: 0.5,
   onUpdate: s => setTunnel(s.progress)
@@ -433,7 +507,7 @@ $('#tunnel-scrub').addEventListener('input', e => setTunnel(e.target.value / 100
    it passes (fromRing, so no counter-rotation), and selectColourway()
    rotates the ring so the chosen card IS the front card. */
 const ringTrack = $('#ring-track')
-let ringCards = [], ringAngle = 0, ringDragging = false, ringLastX = 0, ringTween = null, ringRolling = false
+let ringCards = [], ringAngle = 0, ringDragging = false, ringLastX = 0, ringTween = null, ringRolling = false, rollCancel = null
 const ringStep = () => Math.PI * 2 / Math.max(1, ringCards.length)
 const frontCard = () => {
   let best = -2, front = null
@@ -447,7 +521,10 @@ const nearestAngle = (target, extraTurns = 0) => {
   let delta = ((target - ringAngle) % twoPi + twoPi * 1.5) % twoPi - Math.PI
   return ringAngle + delta + extraTurns * twoPi
 }
-function spinRingTo(target, { duration = 0.7, ease = 'back.out(1.4)', onComplete } = {}) {
+function spinRingTo(target, { duration = 0.7, ease = 'back.out(1.4)', onComplete, isRoll = false } = {}) {
+  /* any non-roll spin interrupts a roll: cancel it cleanly instead of
+     killing its tween and stranding ringRolling=true forever */
+  if (ringRolling && !isRoll) rollCancel?.()
   ringTween?.kill()
   if (reduced || duration === 0) { ringAngle = target; layoutRing(); onComplete?.(); return }
   const proxy = { a: ringAngle }
@@ -465,7 +542,7 @@ function buildRing(list) {
     el.className = 'ring-card' + (['Volt', 'Apricot', 'Lagoon', 'Toxic', 'Baila Pink'].includes(c.name) ? ' light' : '')
     el.dataset.name = c.name
     el.style.background = `linear-gradient(155deg,${c.c1},${c.c2})`
-    el.innerHTML = `<span class="rc-bud">${budSVG(c.c1, c.c2, 72)}</span><strong>${c.name}</strong><small>${c.mood.toUpperCase()} · ${c.trio.toUpperCase()}</small>`
+    el.innerHTML = `<span class="rc-bud">${budSVG(c.c1, c.c2, 84)}</span><strong>${c.name}</strong><small>${c.mood.toUpperCase()} · ${c.trio.toUpperCase()}</small>`
     el.setAttribute('aria-pressed', String(c === current))
     el.setAttribute('aria-label', `Colourway ${c.name}${c === current ? ' (selected)' : ''}`)
     el.onclick = () => selectColourway(c, true)
@@ -481,8 +558,17 @@ function layoutRing() {
     const a = ringAngle + (i / n) * Math.PI * 2
     const x = Math.sin(a) * R, z = Math.cos(a)
     el.style.transform = `translate(${x}px,${Math.sin(a * 2) * 12}px) scale(${0.62 + (z + 1) * 0.26}) rotateY(${-Math.sin(a) * 32}deg)`
-    el.style.opacity = 0.35 + (z + 1) * 0.325
+    /* near-opaque at every depth: the old 0.35–0.68 side/back opacity let
+       neighbouring cards bleed through and turned names to mud. Depth now
+       reads from scale + saturation/brightness, not translucency. */
+    const frontness = (z + 1) / 2
+    el.style.opacity = (0.86 + 0.14 * Math.pow(frontness, 1.5)).toFixed(3)
+    el.style.filter = `saturate(${(0.72 + 0.28 * frontness).toFixed(3)}) brightness(${(0.9 + 0.1 * frontness).toFixed(3)})`
     el.style.zIndex = Math.round(z * 10) + 10
+    /* names only where they can be read whole: front + immediate neighbours.
+       Back-card names were half-covered by the card in front of them. */
+    const nm = el.querySelector('strong')
+    if (nm) { nm.style.transition = 'opacity .3s'; nm.style.opacity = z > 0.35 ? 1 : 0 }
     const sm = el.querySelector('small'); if (sm) sm.style.opacity = z > 0.72 ? 0.9 : 0
   })
   const front = frontCard()
@@ -508,7 +594,7 @@ function selectColourway(c, announce, opts = {}) {
   if (announce && prev !== c && !opts.quiet) toast(`Colour: ${c.name}`, () => selectColourway(prev, false))
 }
 const ringStage = $('#ring-stage')
-ringStage.addEventListener('pointerdown', e => { ringTween?.kill(); ringDragging = true; ringLastX = e.clientX; ringStage.setPointerCapture(e.pointerId) })
+ringStage.addEventListener('pointerdown', e => { if (ringRolling) rollCancel?.(); ringTween?.kill(); ringDragging = true; ringLastX = e.clientX; ringStage.setPointerCapture(e.pointerId) })
 ringStage.addEventListener('pointermove', e => {
   if (!ringDragging) return
   const dx = e.clientX - ringLastX; ringLastX = e.clientX
@@ -526,6 +612,7 @@ $$('.mood').forEach(b => {
   b.onclick = () => {
     $$('.mood').forEach(x => { x.classList.toggle('active', x === b); x.setAttribute('aria-pressed', String(x === b)) })
     const list = b.dataset.mood === 'all' ? COLOURWAYS : COLOURWAYS.filter(c => c.mood === b.dataset.mood)
+    if (ringRolling) rollCancel?.()
     ringTween?.kill(); ringAngle = 0; buildRing(list.length ? list : COLOURWAYS)
     if (list[0]) selectColourway(list[0], true, { fromRing: true })
   }
@@ -537,18 +624,38 @@ rollReadout.id = 'roll-readout'; rollReadout.className = 'mono'; rollReadout.set
 rollReadout.style.cssText = 'margin-top:.7rem;font-size:.72rem;letter-spacing:.14em;opacity:.75'
 rollReadout.textContent = 'SEED — · ANGLE 0° · VOLT'
 rollBtn?.closest('.mood-chips')?.after(rollReadout)
+let rollSeed = null
+function setRolling(on) {
+  ringRolling = on
+  if (rollBtn) {
+    rollBtn.disabled = on
+    rollBtn.setAttribute('aria-disabled', String(on))
+    rollBtn.style.opacity = on ? '0.55' : ''
+    rollBtn.style.pointerEvents = on ? 'none' : ''
+  }
+}
+/* interrupting a roll (drag / mood / swatch / keyboard) lands the ring
+   wherever it is, re-enables the button and says so in the readout —
+   the front-card invariant is restored by layoutRing's own selection */
+rollCancel = () => {
+  if (!ringRolling) return
+  setRolling(false)
+  rollReadout.textContent = `SEED ${rollSeed ?? '—'} · ROLL CANCELLED`
+  layoutRing()
+}
 if (rollBtn) rollBtn.onclick = () => {
-  if (!ringCards.length) return
+  if (ringRolling || ringDragging || !ringCards.length) return // re-entry guard
   const seed = Math.floor(Math.random() * 9000) + 1000
+  rollSeed = seed
   const idx = seed % ringCards.length
   const c = ringCards[idx].c
   const target = nearestAngle(-idx * ringStep(), 2) // two full turns, land exactly front
   const bass = (seed % 15) - 3
-  ringRolling = true
+  setRolling(true)
   spinRingTo(target, {
-    duration: 1.4, ease: 'power3.out',
+    duration: 1.4, ease: 'power3.out', isRoll: true,
     onComplete: () => {
-      ringRolling = false
+      setRolling(false)
       selectColourway(c, false, { fromRing: true })
       const deg = Math.round(((ringAngle * 180 / Math.PI) % 360 + 360) % 360)
       rollReadout.textContent = `SEED ${seed} · ANGLE ${deg}° · ${c.name.toUpperCase()} · BASS ${signed(bass)}`
@@ -559,7 +666,7 @@ if (rollBtn) rollBtn.onclick = () => {
   $('#d-bass').value = bass; $('#o-bass').textContent = signed(bass)
   const eq0 = $$('#eq-mixer input')[0]; if (eq0) eq0.value = bass
   $('#eq-name').textContent = eqName(); syncConfig()
-  rollReadout.textContent = `SEED ${seed} · ROLLING…`
+  if (ringRolling) rollReadout.textContent = `SEED ${seed} · ROLLING…` // reduced motion already landed
 }
 
 /* gradient stop editor — stops repaint track, preview, ring section,
@@ -662,8 +769,15 @@ function drawLab() {
   labx.fillStyle = '#07040f'; labx.fillRect(0, 0, w, h)
   for (let y = dot; y < h; y += dot * 1.6) for (let x = dot; x < w; x += dot * 1.6) {
     const cx = x - w / 2, cy = y - h / 2
-    const budShape = Math.exp(-(cx * cx / 52000 + cy * cy / 90000))
-    let v = field(x, y, labT) * 0.65 + budShape * 0.75
+    /* readable pair-of-buds silhouette: two heads + two slim stems,
+       not one anonymous blob (critic deduction 7) */
+    const gauss = (gx, gy, rx, ry) => Math.exp(-(((cx - gx) / rx) ** 2 + ((cy - gy) / ry) ** 2))
+    const budShape = Math.max(
+      gauss(-w * 0.075, -h * 0.1, w * 0.07, h * 0.17),
+      gauss(w * 0.075, -h * 0.1, w * 0.07, h * 0.17),
+      gauss(-w * 0.075, h * 0.18, w * 0.026, h * 0.2),
+      gauss(w * 0.075, h * 0.18, w * 0.026, h * 0.2))
+    let v = field(x, y, labT) * 0.42 + budShape * 0.92
     v = v * (1 - silence * 0.55) + silence * 0.18
     const gx = Math.floor(x / dot) % 4, gy = Math.floor(y / dot) % 4
     let on = false, r = dot * 0.42
@@ -679,7 +793,8 @@ function drawLab() {
       continue
     }
     if (!on || r < 0.4) continue
-    labx.fillStyle = v > 0.72 ? '#c6f135' : v > 0.5 ? '#14e0a0' : '#6c3df4'
+    /* volt / lilac / violet only — the teal mid-tone broke colour discipline */
+    labx.fillStyle = v > 0.72 ? '#c6f135' : v > 0.5 ? '#bd9fff' : '#6c3df4'
     labx.beginPath(); labx.arc(x, y, r, 0, 7); labx.fill()
   }
   labT += 0.02 * state.energy
@@ -897,12 +1012,31 @@ $$('[data-kit]').forEach(b => b.onclick = () => {
 })
 renderKit()
 
-/* anatomy hover */
-$$('#anatomy li').forEach(li => li.addEventListener('pointerenter', () => {
-  if (!reduced) gsap.fromTo('#config-bud', { rotate: -2 }, { rotate: 0, duration: 0.6, ease: 'elastic.out(1,0.4)' })
-  const svg = $('.cb-svg'); if (svg) svg.style.outline = '2px dashed var(--shell-accent, #6c3df4)'
-  li.addEventListener('pointerleave', () => { if (svg) svg.style.outline = '' }, { once: true })
-}))
+/* anatomy index: hover AND keyboard focus highlight the actual part in
+   the config SVG (dim everything else), not just an elastic wobble */
+const ANATOMY_PARTS = {
+  driver: ['.cb-driver'], tip: ['.cb-driver'],
+  stem: ['[data-part="left"]', '[data-part="right"]'],
+  hinge: ['[data-part="casepart"]'], led: ['[data-part="casepart"]']
+}
+function highlightAnatomy(part, on) {
+  const svg = $('.cb-svg'); if (!svg) return
+  svg.style.outline = on ? '2px dashed var(--shell-accent, #6c3df4)' : ''
+  if (!on) { syncSvgParts(); $$('.cb-driver').forEach(d => d.style.opacity = state.layers.driver ? 1 : 0.1); return }
+  const keep = new Set($$(ANATOMY_PARTS[part] || []))
+  $$('[data-part="left"],[data-part="right"],[data-part="casepart"]').forEach(g => {
+    g.style.opacity = [...keep].some(k => g === k || g.contains(k)) ? 1 : 0.22
+  })
+  $$('.cb-driver').forEach(d => d.style.opacity = keep.has(d) || part === 'stem' ? 1 : 0.25)
+}
+$$('#anatomy li').forEach(li => {
+  li.tabIndex = 0; li.setAttribute('role', 'button')
+  li.setAttribute('aria-label', `Highlight ${li.textContent.trim()} in the configurator diagram`)
+  const on = () => highlightAnatomy(li.dataset.part, true)
+  const off = () => highlightAnatomy(li.dataset.part, false)
+  li.addEventListener('pointerenter', on); li.addEventListener('pointerleave', off)
+  li.addEventListener('focus', on); li.addEventListener('blur', off)
+})
 
 /* buy */
 $$('.buy-btn').forEach(b => b.onclick = () => {
@@ -996,19 +1130,110 @@ function drawOrb() {
 const orbLoop = gatedLoop(orb, drawOrb)
 
 /* --- buy-pill occlusion, copy config, kit pin, a11y, motion rests --- */
-/* deterministic like the chapter counter: recompute from rects on scroll,
-   IO entry batches alone left the pill visible over the ring in QA shots */
-const pillHideEls = ['#ring', '#config', '#buy', '#footer', '#gallery'].map(sel => $(sel)).filter(Boolean)
+/* C3 rebalance (pass 2: pill visible only 15/57 desktop, 16/73 mobile
+   sampled positions, yet still covered index words/H2s). Three changes:
+   1. SHRINK + CORNER: compact pill anchored bottom-right (injected style
+      below — style.css is another worker's file), text ellipsised, so its
+      footprint no longer spans the centred column where headings and
+      index words live.
+   2. WATCH LIST, two tiers, recomputed from rects on scroll:
+      - HARD tier (hide fully, inert): every interactive element
+        (button/a/input/select/textarea/summary/[tabindex]) PLUS headings
+        (h1/h2) and index-list words (.index-list li) — the pass-2 gap —
+        plus text rows that must stay readable (spec rows, tunnel
+        scrub/spec/title, index copy, leaderboard). No section-wide
+        hard-hide any more: ring/config/buy/footer only hide the pill
+        when it would actually sit on a control/heading there.
+      - FADE tier (opacity .42, still visible + clickable): decorative
+        overlap only — bento/gallery/creator cards, canvases, marquees,
+        circle/fade strips, ring cards, config centre, buy cards.
+      Target: visible (opaque or faded) at >=50% of scroll positions,
+      zero hard-tier overlaps. QA hook exposes state/reason per position. */
+const pillStyle = document.createElement('style')
+pillStyle.id = 'c3-pill-corner'
+pillStyle.textContent = `
+#buy-pill{left:auto!important;right:1rem;bottom:1rem;transform:translateY(170%)!important;max-width:min(21rem,calc(100vw - 2rem))}
+#buy-pill.show{transform:translateY(0)!important}
+#buy-pill-main{padding:.55rem .9rem!important;gap:.55rem!important;font-size:.86rem!important;min-height:44px;max-width:100%}
+#buy-pill-main>*{flex:0 0 auto}
+#buy-pill-text{max-width:7.5em;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+#buy-pill-panel{padding:0 .9rem .9rem!important}
+#buy-pill .pill-cta{letter-spacing:.02em!important;font-size:.8rem;white-space:nowrap}
+#buy-pill-price{white-space:nowrap}
+@media(max-width:760px){
+  #buy-pill{right:.7rem;bottom:.7rem;max-width:calc(100vw - 1.4rem)}
+  #buy-pill-main{padding:.5rem .8rem!important;font-size:.8rem!important;min-height:44px}
+  #buy-pill-text{max-width:5.2em}
+}`
+document.head.appendChild(pillStyle)
+const PILL_HARD_SEL = [
+  'button', 'a[href]', 'input', 'select', 'textarea', 'summary', '[tabindex]',
+  'h1', 'h2', '.index-list li',
+  '.spec-row', '#tunnel .scrub-label', '#tunnel .tunnel-title', '#index-copy',
+  '#specs #leaderboard', '#dial-panel', '.stage-tools', '.prompt-bar'
+].join(',')
+const PILL_FADE_SEL = [
+  '#bento .bento', '#gallery .profile-card', '#gallery .creator-card',
+  '#editorial .creator-card', '.testi-marquee', '.circle-strip', '.fade-grid',
+  '#lab #lab-canvas', '#specs .recipe-card', '#specs .flow-steps',
+  '#ring .ring-card', '#config .config-centre', '#buy .buy-card',
+  '#index .voice-orb-wrap', '#index #wave'
+].join(',')
+let pillHardEls = [], pillFadeEls = []
+function refreshPillWatch() {
+  const pill = $('#buy-pill')
+  const keep = el => pill && !pill.contains(el) && el.id !== 'buy-pill'
+  pillHardEls = $$(PILL_HARD_SEL).filter(keep)
+  pillFadeEls = $$(PILL_FADE_SEL).filter(keep)
+}
+refreshPillWatch()
+let pillState = null, pillRaf = 0
 function updatePillVisibility() {
   const pill = $('#buy-pill'); if (!pill) return
-  const hide = pillHideEls.some(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight * 0.88 && r.bottom > innerHeight * 0.12 })
-  pill.style.opacity = hide ? '0' : '1'
+  /* user explicitly opened the panel: never yank it away mid-read */
+  let state = 'show', reason = ''
+  if (!pill.classList.contains('open') && pill.classList.contains('show')) {
+    /* pill rect as it sits when shown in its corner (transform hides it
+       pre-.show; offsetWidth/Height are layout size, unaffected) */
+    const cs = getComputedStyle(pill)
+    const w = pill.offsetWidth, h = pill.offsetHeight
+    const rightOff = parseFloat(cs.right) || 16, bottomOff = parseFloat(cs.bottom) || 16
+    /* guard band absorbs Lenis drift between the visibility update and
+       whatever measures overlap next frame (pass-3 sweep caught 1 heading
+       overlap at the exact band edge without it) */
+    const pr = { left: innerWidth - rightOff - w - 14, right: innerWidth - rightOff + 4, top: innerHeight - bottomOff - h - 38, bottom: innerHeight - bottomOff + 8 }
+    const hitIn = els => els.find(el => {
+      const r = el.getBoundingClientRect()
+      return r.width > 0 && r.height > 0 && r.left < pr.right && r.right > pr.left && r.top < pr.bottom && r.bottom > pr.top
+    })
+    const hard = hitIn(pillHardEls)
+    if (hard) { state = 'hide'; reason = hard.id ? '#' + hard.id : (typeof hard.className === 'string' && hard.className ? '.' + hard.className.split(' ')[0] : hard.tagName) }
+    else {
+      const fade = hitIn(pillFadeEls)
+      if (fade) { state = 'fade'; reason = typeof fade.className === 'string' && fade.className ? '.' + fade.className.split(' ')[0] : fade.tagName }
+    }
+  } else if (!pill.classList.contains('show')) { state = 'preshow' }
+  if (state === pillState && reason === pill.dataset.hideReason) return
+  pillState = state
+  const hide = state === 'hide'
+  pill.style.transition = 'opacity .35s ease, transform .7s cubic-bezier(.22,1,.36,1), border-radius .4s'
+  pill.style.opacity = hide ? '0' : state === 'fade' ? '0.42' : '1'
   pill.style.pointerEvents = hide ? 'none' : 'auto'
   pill.dataset.hiddenBySection = hide ? '1' : ''
+  pill.dataset.pillState = state
+  pill.dataset.hideReason = reason
+  /* hidden means unreachable: no keyboard focus into an invisible pill.
+     Faded stays reachable — it is visible, just de-emphasised. */
+  pill.inert = hide
+  if (hide) pill.setAttribute('aria-hidden', 'true'); else pill.removeAttribute('aria-hidden')
 }
-addEventListener('scroll', updatePillVisibility, { passive: true })
-lenis.on('scroll', updatePillVisibility)
-new IntersectionObserver(updatePillVisibility, { threshold: [0, 0.12, 0.5] }).observe(document.body)
+const queuePill = () => { if (!pillRaf) pillRaf = requestAnimationFrame(() => { pillRaf = 0; updatePillVisibility() }) }
+addEventListener('scroll', queuePill, { passive: true })
+addEventListener('resize', () => { refreshPillWatch(); queuePill() })
+lenis.on('scroll', queuePill)
+new IntersectionObserver(queuePill, { threshold: [0, 0.12, 0.5] }).observe(document.body)
+$('#buy-pill-main')?.addEventListener('click', () => setTimeout(updatePillVisibility, 60))
+$('#buy-pill-close')?.addEventListener('click', () => setTimeout(updatePillVisibility, 60))
 updatePillVisibility()
 
 $('#copy-config')?.addEventListener('click', async () => {
@@ -1119,6 +1344,108 @@ if (lightPad) {
     lightMove({ clientX: r.left + Math.max(0, Math.min(1, x)) * r.width, clientY: r.top + Math.max(0, Math.min(1, y)) * r.height })
   })
 }
+/* ---------- stage + ring keyboard operation ----------
+   Both were aria-labels on plain divs: never announced, drag-only.
+   C3: role=group (NOT application — that hijacks screen-reader browsing
+   keys for what is just a spin widget; pass-2 critic). Group + label +
+   roledescription + keyshortcuts, tabindex 0, arrow-key handlers below
+   unchanged, polite live region reporting where the spin landed. */
+const kbLive = document.createElement('span')
+kbLive.id = 'kb-live'
+kbLive.setAttribute('aria-live', 'polite')
+kbLive.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'
+document.body.appendChild(kbLive)
+let kbLiveTimer = 0
+const announceKb = msg => { clearTimeout(kbLiveTimer); kbLiveTimer = setTimeout(() => kbLive.textContent = msg, 450) }
+/* C3 focus ring, belt and braces: a real :focus rule (injected here —
+   style.css is another worker's file) so the ring shows even if a focus
+   event is missed, plus the JS inline version in focusRing below. The
+   stage canvas covers inset shadows, so outline does the visible work. */
+const focusStyle = document.createElement('style')
+focusStyle.id = 'c3-focus-ring'
+focusStyle.textContent = '#stage:focus,#ring-stage:focus{outline:3px solid #c6f135!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 3px rgba(23,16,43,.85),inset 0 0 0 6px #c6f135!important}'
+document.head.appendChild(focusStyle)
+const focusRing = el => {
+  /* C3: outline (paints above the canvas/cards, unlike the old inset
+     box-shadow which the stage canvas covered — critic read it back
+     empty) + inset shadow + data-focused flag for QA proof. */
+  const on = () => {
+    el.dataset.focused = '1'
+    el.style.setProperty('outline', '3px solid #c6f135', 'important')
+    el.style.setProperty('outline-offset', '-3px', 'important')
+    el.style.setProperty('box-shadow', 'inset 0 0 0 3px rgba(23,16,43,.85), inset 0 0 0 6px #c6f135', 'important')
+  }
+  const off = () => {
+    el.dataset.focused = ''
+    el.style.removeProperty('outline'); el.style.removeProperty('outline-offset'); el.style.removeProperty('box-shadow')
+  }
+  el.addEventListener('focus', on); el.addEventListener('focusin', on)
+  el.addEventListener('blur', off); el.addEventListener('focusout', off)
+}
+const stageEl = $('#stage')
+if (stageEl) {
+  stageEl.setAttribute('role', 'group')
+  stageEl.setAttribute('aria-roledescription', '3D product viewer')
+  stageEl.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight ArrowUp ArrowDown Home')
+  stageEl.tabIndex = 0
+  stageEl.style.touchAction = 'pan-y' // vertical scroll still works starting on the buds
+  focusRing(stageEl)
+  const canvas = stageEl.querySelector('canvas')
+  if (canvas) { canvas.setAttribute('aria-hidden', 'true'); canvas.tabIndex = -1 }
+  /* keyboard spin drives the same drag handler three-scene.js uses for
+     pointer drag (targetRotY/X), via a synthetic drag. setPointerCapture
+     throws for a non-active synthetic pointer, so it is stubbed for the
+     duration of the dispatch and restored immediately after. */
+  let kbDeg = 0
+  const kbDrag = (dx, dy) => {
+    const origCapture = stageEl.setPointerCapture
+    stageEl.setPointerCapture = () => {}
+    try {
+      const opts = (x, y) => ({ pointerId: 987654, clientX: x, clientY: y, bubbles: true, pointerType: 'mouse' })
+      stageEl.dispatchEvent(new PointerEvent('pointerdown', opts(0, 0)))
+      stageEl.dispatchEvent(new PointerEvent('pointermove', opts(dx, dy)))
+      stageEl.dispatchEvent(new PointerEvent('pointerup', opts(dx, dy)))
+    } finally { stageEl.setPointerCapture = origCapture }
+  }
+  stageEl.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return
+    const step = e.shiftKey ? 112 : 56 // ~51deg / ~26deg per press
+    if (e.key === 'ArrowRight') { kbDrag(step, 0); kbDeg += step * 0.008 * 57.3 }
+    else if (e.key === 'ArrowLeft') { kbDrag(-step, 0); kbDeg -= step * 0.008 * 57.3 }
+    else if (e.key === 'ArrowUp') kbDrag(0, -36)
+    else if (e.key === 'ArrowDown') kbDrag(0, 36)
+    else if (e.key === 'Home') { resetView(); kbDeg = 0 }
+    else if (e.key === '+' || e.key === '=') zoomIn()
+    else return
+    e.preventDefault()
+    const deg = Math.round(((kbDeg % 360) + 360) % 360)
+    announceKb(e.key === 'Home' ? 'View reset' : `Buds rotated, about ${deg} degrees from the start position`)
+  })
+}
+if (ringStage) {
+  ringStage.setAttribute('role', 'group')
+  ringStage.setAttribute('aria-roledescription', 'Colourway carousel')
+  ringStage.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight Home End')
+  ringStage.tabIndex = 0
+  focusRing(ringStage)
+  ringStage.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || ringRolling || ringDragging || !ringCards.length) return
+    const idx = Math.max(0, ringCards.findIndex(x => x.c === current))
+    let next = null
+    if (e.key === 'ArrowRight') next = (idx + 1) % ringCards.length
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + ringCards.length) % ringCards.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = ringCards.length - 1
+    else return
+    e.preventDefault()
+    const c = ringCards[next].c
+    spinRingTo(nearestAngle(angleFor(c)), { duration: 0.55, ease: 'power3.out' })
+    announceKb(`${c.name} colourway selected`)
+  })
+}
+refreshPillWatch() // stage/ring just gained tabindex — they belong in the pill hard tier
+syncConfig() // stage/ring aria-labels now carry the selected colourway
+
 /* layers/view visibly affect SVG parts */
 function syncSvgParts() {
   const left = $('[data-part="left"]'), right = $('[data-part="right"]'), casep = $('[data-part="casepart"]')
@@ -1131,14 +1458,20 @@ function syncSvgParts() {
 $$('.layer-btn,.view-btn').forEach(b => b.addEventListener('click', () => setTimeout(syncSvgParts, 30)))
 syncSvgParts()
 /* doodle sparkles: twinkle only while their section is on screen */
-const sparkSVG = '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="currentColor"/></svg>'
-;[['#finder', '86%', '12%'], ['#finder', '6%', '78%'], ['#gallery', '92%', '8%'], ['#buy', '4%', '16%'], ['#config', '94%', '70%'], ['#bento', '3%', '10%']]
+const sparkSVG = '<svg viewBox="0 0 40 40" width="100%" height="100%" aria-hidden="true"><path d="M20 2 L24 16 L38 20 L24 24 L20 38 L16 24 L2 20 L16 16 Z" fill="currentColor"/></svg>'
+/* positions keep the whole sparkle inside the section and off headlines/
+   checkmarks (was: clipped at gallery edge, on bento "N", on buy IPX4);
+   right-hand ones anchor from the right edge, colours stay volt/violet */
+;[['#finder', 'calc(100% - 64px)', '10%'], ['#finder', '5%', '74%'], ['#gallery', 'calc(100% - 60px)', '5%'], ['#buy', 'calc(100% - 62px)', '7%'], ['#config', '4%', '88%'], ['#bento', 'calc(100% - 58px)', '4%']]
   .forEach(([sel, left, top], i) => {
     const host = $(sel); if (!host) return
     const sp = document.createElement('span')
     sp.className = 'doodle-spark'; sp.innerHTML = sparkSVG
+    sp.setAttribute('aria-hidden', 'true')
     sp.style.left = left; sp.style.top = top
-    sp.style.color = ['#ff5c8a', '#6c3df4', '#14c8b8'][i % 3]
+    sp.style.width = sp.style.height = innerWidth < 760 ? '24px' : '34px'
+    sp.style.pointerEvents = 'none'
+    sp.style.color = ['#6c3df4', '#a3d40e', '#8f6bff'][i % 3]
     host.appendChild(sp)
     if (!reduced) {
       const tw = gsap.to(sp, { rotate: 24, scale: 1.25, yoyo: true, repeat: -1, duration: 1.6 + i * 0.2, ease: 'sine.inOut', paused: true })
@@ -1159,5 +1492,18 @@ window.__zikidQA = {
   loops: () => gatedLoops.map(([el, api]) => ({ id: el.id, on: api.on, running: api.running })),
   kit: () => ({ labels: kitLabels(), total: basePrice() + kitExtraTotal(), pill: $('#buy-pill-text')?.textContent, price: $('#buy-pill-price')?.textContent }),
   eq: () => [...state.eq],
-  selectColourway: name => { const c = COLOURWAYS.find(x => x.name === name); if (c) selectColourway(c, false) }
+  selectColourway: name => { const c = COLOURWAYS.find(x => x.name === name); if (c) selectColourway(c, false) },
+  rolling: () => ({ rolling: ringRolling, btnDisabled: !!rollBtn?.disabled, readout: rollReadout?.textContent }),
+  pill: () => { const p = $('#buy-pill'); const r = p?.getBoundingClientRect(); return { shown: p?.classList.contains('show'), open: p?.classList.contains('open'), opacity: p?.style.opacity, state: p?.dataset.pillState || '', hidden: p?.dataset.hiddenBySection || '', reason: p?.dataset.hideReason || '', inert: !!p?.inert, rect: r ? { left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), width: Math.round(r.width), height: Math.round(r.height) } : null } },
+  updatePillVisibility,
+  tunnel: () => {
+    const scrub = $('.scrub-label')?.getBoundingClientRect(), spec = $('.tunnel-spec')?.getBoundingClientRect()
+    const controlTop = Math.min(scrub?.top ?? 1e9, spec?.top ?? 1e9)
+    return slabs.map(el => {
+      const r = el.getBoundingClientRect()
+      return { word: el.textContent, opacity: +el.style.opacity || 0, left: Math.round(r.left), right: Math.round(r.right), top: Math.round(r.top), bottom: Math.round(r.bottom), hitsControls: (+el.style.opacity || 0) > 0.05 && r.bottom > controlTop - 4, clipsX: (+el.style.opacity || 0) > 0.05 && (r.left < -2 || r.right > innerWidth + 2) }
+    })
+  },
+  setTunnel,
+  stages: () => ['#stage', '#ring-stage'].map(sel => { const el = $(sel); const cs = el && getComputedStyle(el); return { sel, role: el?.getAttribute('role'), roledescription: el?.getAttribute('aria-roledescription'), tabIndex: el?.tabIndex, label: el?.getAttribute('aria-label'), focused: document.activeElement === el, outline: cs ? `${cs.outlineWidth} ${cs.outlineStyle} ${cs.outlineColor}` : '', boxShadow: cs?.boxShadow } })
 }
