@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zikid — Silence, then bass. | Interactive 3D Website</title>
+<meta name="description" content="Zikid earbuds. Interactive 3D product site: tune the buds live, spin the colourway ring, dive the ANC tunnel."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter+Tight:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg"/>
+<meta property="og:title" content="Zikid — Silence, then bass."/>
+<meta property="og:description" content="Interactive 3D earbuds you tune with your fingers."/>
+<meta property="og:type" content="website"/>
+<link rel="stylesheet" href="/src/style.css"/>
+</head>
+<body>
+<div id="cursor" aria-hidden="true"><span id="cursor-label"></span></div>
+<div id="progress" aria-hidden="true"></div>
+
+<header id="chrome">
+  <a class="logo" href="#top">ZIKID<sup>®</sup></a>
+  <nav>
+    <a href="#index">Sound</a><a href="#ring">Colourways</a><a href="#lab">Texture Lab</a><a href="#gallery">Zikiders</a><a href="#config">Configure</a>
+  </nav>
+  <div class="chrome-right">
+    <span id="chapter">01 / 09</span>
+    <a class="pill pill-black" href="#buy">Buy — Rs 24,990*</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section id="hero" data-chapter="01">
+  <canvas id="dotfield" aria-hidden="true"></canvas>
+  <div class="hero-glow" aria-hidden="true"></div><div class="hero-shadow" aria-hidden="true"></div>
+  <div id="stage" aria-label="Interactive 3D Zikid earbuds. Drag to spin.">
+    <div id="stage-fallback"><div class="shimmer-bud"></div><p>loading the buds…</p></div>
+  </div>
+
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot-live"></span> ZIKID ONE · INTERACTIVE 3D</p>
+    <h1><span class="grad-word">Silence,</span><br/>then <em id="scramble">bass.</em></h1>
+    <p class="sub">Earbuds you can tune with your fingers. Spin them, bend the sound, roll a look — the product is the playground.</p>
+    <div class="cta-row">
+      <a class="pill pill-black big" href="#buy">Get yours</a>
+      <a class="pill pill-ghost big" href="#config">Explore in 3D ↓</a>
+    </div>
+    <p class="stat-strip mono">40H BATTERY · −48dB ANC* · 11MM DRIVER · 4.1G PER BUD</p>
+  </div>
+
+  <div class="float-card fc1" data-depth="30"><span class="fc-tag">DRIVER</span><strong>11mm</strong><small>bio-cellulose</small></div>
+  <div class="float-card fc2" data-depth="-20"><span class="fc-tag">ANC</span><strong>−48dB*</strong><small>adaptive</small></div>
+  <div class="float-card fc3" data-depth="45"><span class="fc-tag">CASE</span><strong>40h</strong><small>total play*</small></div>
+  <div class="float-card fc4" data-depth="-35"><span class="fc-tag">FIT</span><strong>4.1g</strong><small>feather stem</small></div>
+
+  <button class="hotspot" style="--x:63%;--y:38%" data-pop="Driver — 11mm bio-cellulose, tuned in Colombo." aria-label="Driver hotspot"></button>
+  <button class="hotspot" style="--x:38%;--y:52%" data-pop="Mic array — 6 mics, wind-aware calls." aria-label="Microphone hotspot"></button>
+  <button class="hotspot" style="--x:55%;--y:68%" data-pop="LED ring — your colour, your signal." aria-label="LED hotspot"></button>
+  <div id="hotspot-pop" role="status"></div>
+
+  <aside id="dial-panel" aria-label="Live tuning panel">
+    <div class="dial-head"><span>◉ TUNE IT LIVE</span><button id="dial-reset" title="Reset">↺</button></div>
+    <label>Bass <output id="o-bass">+4</output><input type="range" id="d-bass" min="-6" max="12" value="4" step="1"></label>
+    <label>Treble <output id="o-treble">+2</output><input type="range" id="d-treble" min="-6" max="12" value="2" step="1"></label>
+    <label>ANC strength <output id="o-anc">80%</output><input type="range" id="d-anc" min="0" max="100" value="80" step="1"></label>
+    <label>LED glow <output id="o-glow">60%</output><input type="range" id="d-glow" min="0" max="100" value="60" step="1"></label>
+    <label>Spin <output id="o-spin">1.0×</output><input type="range" id="d-spin" min="0" max="30" value="10" step="1"></label>
+    <div class="fx-row">
+      <button class="chip fx" data-fx="grain">Grain</button>
+      <button class="chip fx" data-fx="glitch">Glitch</button>
+      <button class="chip" id="replay-drop">↻ Replay the drop</button>
+    </div>
+    <p class="dial-note mono" id="eq-name">EQ · WARM V</p>
+  </aside>
+
+  <div id="gizmo" title="Orientation gizmo"><span class="gx">X</span><span class="gy">Y</span><span class="gz">Z</span></div>
+  <div class="stage-tools">
+    <button id="tool-reset">Reset view</button><button id="tool-zoom">Zoom +</button><button id="tool-full">Fullscreen</button>
+  </div>
+  <p class="scroll-hint mono">SCROLL — THE BUDS PERFORM ↓</p>
+</section>
+
+<div class="press-strip"><span>Concept press strip —</span><strong>SOUNDCHECK</strong><strong>·</strong><strong>THE DAILY DROP</strong><strong>·</strong><strong>BASSLINE LK</strong><strong>·</strong><strong>TECHKATHA</strong><strong>·</strong><strong>STUDIO 9</strong></div>
+
+<!-- fit finder -->
+<section id="finder" data-chapter="02">
+  <p class="eyebrow dark">02 — FIND YOUR FIT</p>
+  <h2 class="reveal">Tell the buds<br/>how you <em>live.</em></h2>
+  <div class="prompt-bar">
+    <span class="prompt-icon">⌕</span>
+    <input id="fit-input" type="text" placeholder="I run at Galle Face, I need bass that survives the bus…" aria-label="Describe how you listen"/>
+    <button class="pill pill-black" id="fit-go">Match me</button>
+  </div>
+  <div class="intent-chips">
+    <button class="chip intent" data-target="#tunnel" data-msg="ANC Max · Volt — noise gone, pace up.">🏃 For running</button>
+    <button class="chip intent" data-target="#index" data-msg="Call clarity mode · 6-mic array front and centre.">📞 Calls all day</button>
+    <button class="chip intent" data-target="#lab" data-msg="Bass +9 · Texture Lab preset: Toxic metaballs.">🔊 Deep bass</button>
+    <button class="chip intent" data-target="#specs" data-msg="XS tips in the box · 4.1g feather stem.">👂 Tiny ears</button>
+    <button class="chip intent" data-target="#ring" data-msg="Ultraviolet world — calm outside, loud inside.">🌙 Night owl</button>
+  </div>
+  <p id="fit-answer" class="mono" role="status"></p>
+</section>
+
+<!-- ticker -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker1"></div></div>
+
+<!-- ============ INDEX ============ -->
+<section id="index" data-chapter="03">
+  <p class="eyebrow">03 — THE INDEX</p>
+  <div class="index-wrap">
+    <ul class="index-list">
+      <li data-pose="anc"><span class="idx-arrow">→</span>ANC</li>
+      <li data-pose="bass"><span class="idx-arrow">→</span>BASS</li>
+      <li data-pose="calls"><span class="idx-arrow">→</span>CALLS</li>
+      <li data-pose="battery"><span class="idx-arrow">→</span>BATTERY</li>
+      <li data-pose="fit"><span class="idx-arrow">→</span>FIT</li>
+    </ul>
+    <div class="index-stage">
+      <div class="index-orb" id="index-orb"><span id="index-emoji">🔇</span></div>
+      <p id="index-copy"><strong>ANC</strong> — adaptive silence that reads the room 48,000 times a second.*</p>
+      <div class="seg" role="group" aria-label="ANC mode">
+        <button class="seg-btn active" data-anc="on">ANC On</button>
+        <button class="seg-btn" data-anc="trans">Transparency</button>
+        <button class="seg-btn" data-anc="off">Off</button>
+      </div>
+      <canvas id="wave" width="520" height="90" aria-hidden="true"></canvas>
+      <div class="voice-orb-wrap"><canvas id="voice-orb" width="150" height="150" aria-hidden="true"></canvas><p class="mono">VOICE ORB — BREATHES WITH ANC</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TUNNEL ============ -->
+<section id="tunnel" data-chapter="04">
+  <div class="tunnel-pin">
+    <p class="eyebrow light">04 — THE ANC TUNNEL</p>
+    <div id="tunnel-scene" aria-hidden="true"></div>
+    <h2 class="tunnel-title">Noise goes in.<br/><em>Nothing</em> comes out.</h2>
+    <label class="scrub-label mono">SCRUB THE SILENCE <input type="range" id="tunnel-scrub" min="0" max="100" value="0"></label>
+  </div>
+</section>
+
+<!-- ============ RING ============ -->
+<section id="ring" data-chapter="05">
+  <p class="eyebrow dark">05 — COLOURWAY WORLDS</p>
+  <h2 class="reveal">Seven worlds.<br/>One <em>pair of ears.</em></h2>
+  <div class="mood-chips">
+    <button class="chip mood active" data-mood="all">All moods</button>
+    <button class="chip mood" data-mood="loud">Loud</button>
+    <button class="chip mood" data-mood="calm">Calm</button>
+    <button class="chip mood" data-mood="night">Night</button>
+    <button class="chip mood" data-mood="sport">Sport</button>
+    <button class="chip" id="roll-look">🎲 Roll a look</button>
+  </div>
+  <div id="ring-stage" aria-label="Drag to spin the colourway ring">
+    <div id="ring-track"></div>
+    <div class="ring-centre"><span id="ring-name">Volt</span><small id="ring-mood" class="mono">LOUD · FG/BG/ACCENT</small></div>
+  </div>
+  <div class="gradient-editor">
+    <span class="mono">SHELL GRADIENT — DRAG THE STOPS</span>
+    <div id="grad-track"><button class="grad-stop" id="gs1" aria-label="Gradient stop 1"></button><button class="grad-stop" id="gs2" aria-label="Gradient stop 2"></button></div>
+    <div id="grad-preview"></div>
+  </div>
+</section>
+
+<!-- ============ BENTO ============ -->
+<section id="bento" data-chapter="06">
+  <p class="eyebrow">06 — NUMBERS THAT SLAP</p>
+  <div class="bento-grid">
+    <article class="bento big tilt"><span class="b-tag">BATTERY</span><strong class="ticker-num" data-to="40">0</strong><span class="b-unit">hours total*</span><div class="batt-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42"/></svg></div></article>
+    <article class="bento tilt"><span class="b-tag">ANC DEPTH</span><strong>−<span class="ticker-num" data-to="48">0</span>dB*</strong><small>adaptive, wind-aware</small></article>
+    <article class="bento tilt"><span class="b-tag">DRIVER</span><strong><span class="ticker-num" data-to="11">0</span>mm</strong><small>bio-cellulose dome</small></article>
+    <article class="bento wide tilt"><span class="b-tag">LATENCY</span><strong><span class="ticker-num" data-to="45">0</span>ms</strong><small>gaming mode — footsteps before they happen*</small><canvas id="lat-wave" width="600" height="60"></canvas></article>
+    <article class="bento tilt"><span class="b-tag">WEIGHT</span><strong>4.1g</strong><small>per bud, feather stem</small></article>
+    <article class="bento tilt accent"><span class="b-tag">CHARGE</span><strong>10min = 5h*</strong><small>USB-C fast top-up</small></article>
+  </div>
+  <p class="microcopy">*Placeholder design specs for concept review — final numbers confirmed at launch, tested at 50% volume, ANC on.</p>
+</section>
+
+<!-- ticker 2 -->
+<div class="ticker alt" aria-hidden="true"><div class="ticker-track" id="ticker2"></div></div>
+
+<!-- ============ LAB ============ -->
+<section id="lab" data-chapter="07">
+  <p class="eyebrow light">07 — TEXTURE LAB</p>
+  <h2 class="reveal light">Dither the <em>sound.</em></h2>
+  <div class="lab-wrap">
+    <div class="lab-presets">
+      <button class="lab-preset active" data-pattern="bayer">Bayer 4×4</button>
+      <button class="lab-preset" data-pattern="halftone">Halftone</button>
+      <button class="lab-preset" data-pattern="ascii">ASCII</button>
+      <button class="lab-preset" data-pattern="cross">Crosshatch</button>
+      <button class="lab-preset" data-pattern="spiral">Spiral</button>
+    </div>
+    <canvas id="lab-canvas" width="720" height="520" aria-label="Dot pattern playground"></canvas>
+    <div class="lab-controls">
+      <label>Noise → Silence <output id="o-noise">35%</output><input type="range" id="lab-noise" min="0" max="100" value="35"></label>
+      <label>Dot size <output id="o-dot">6px</output><input type="range" id="lab-dot" min="3" max="16" value="6"></label>
+      <label>Energy <output id="o-energy">1.0×</output><input type="range" id="lab-energy" min="0" max="30" value="10"></label>
+      <label>Bend the headline <output id="o-bend">0°</output><input type="range" id="lab-bend" min="-14" max="14" value="0"></label>
+      <p class="mono lab-note">FIELD: METABALL BASS · PALETTE: TOXIC</p>
+    </div>
+  </div>
+  <h3 id="bend-headline">ZIKID ZIKID ZIKID</h3>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery" data-chapter="08">
+  <p class="eyebrow dark">08 — WHAT ZIKIDERS SAY..</p>
+  <h2 class="reveal">Worn loud<br/>across <em>the island.</em></h2>
+  <div class="gallery-filters">
+    <button class="chip gfilter active" data-f="all">All</button>
+    <button class="chip gfilter" data-f="anc">ANC</button>
+    <button class="chip gfilter" data-f="calls">Calls</button>
+    <button class="chip gfilter" data-f="gaming">Gaming</button>
+    <button class="chip gfilter" data-f="fit">Fit</button>
+    <span class="gcolour"><button class="chip gcol active" data-col="all">All colours</button><button class="chip gcol" data-col="lime">Lime</button><button class="chip gcol" data-col="violet">Violet</button><button class="chip gcol" data-col="pink">Pink</button><button class="chip gcol" data-col="blue">Blue</button></span>
+    <span class="mono gallery-count" id="gallery-count"></span>
+  </div>
+  <div id="profile-grid"></div>
+  <div class="creator-wall" id="creator-wall"></div>
+  <div class="testi-marquee" aria-hidden="true"><div class="testi-track" id="testi-track"></div></div>
+  <div class="circle-strip" id="circle-strip" aria-label="Circular mood strip — drag"></div>
+  <div class="fade-grid" id="fade-grid" aria-hidden="true"></div>
+  <p class="fade-cta"><a class="pill pill-black big" href="#config">Join the Zikiders</a></p>
+</section>
+
+<!-- editorial band -->
+<section id="editorial">
+  <p class="eyebrow light">THE JOURNAL</p>
+  <h2 class="reveal light">Tuned in Colombo.<br/><em>Heard everywhere.</em></h2>
+  <p class="ed-copy">We voiced Zikid One on the sounds of home — bus brakes on Galle Road, rain on a Pettah awning, the hush before a baila drop. Then we engineered the silence to hold all of it. Three colours per scene. One idea per screen. Nothing between you and the track.</p>
+  <svg class="doodle" viewBox="0 0 300 60" aria-hidden="true"><path d="M5 40 Q 40 5 75 35 T 145 30 T 215 38 T 295 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+</section>
+
+<!-- ============ CONFIG ============ -->
+<section id="config" data-chapter="09">
+  <p class="eyebrow dark">09 — CONFIGURE YOURS</p>
+  <h2 class="reveal">Build your <em>kit.</em></h2>
+  <div class="config-triptych">
+    <div class="config-left">
+      <h3 class="mono">COLOURWAY</h3>
+      <div id="config-swatches"></div>
+      <h3 class="mono">LAYERS — TAP TO EXPLODE</h3>
+      <ul id="layers">
+        <li><button data-layer="shell" class="layer-btn active">◉ Shell</button></li>
+        <li><button data-layer="driver" class="layer-btn active">◉ Driver</button></li>
+        <li><button data-layer="battery" class="layer-btn active">◉ Battery</button></li>
+        <li><button data-layer="case" class="layer-btn active">◉ Case</button></li>
+      </ul>
+      <h3 class="mono">VIEW</h3>
+      <div class="seg"><button class="seg-btn view-btn active" data-view="both">Both</button><button class="seg-btn view-btn" data-view="left">Left</button><button class="seg-btn view-btn" data-view="case">Case</button></div>
+    </div>
+    <div class="config-centre">
+      <div id="config-bud" aria-hidden="true">
+        <svg viewBox="0 0 360 300" class="cb-svg">
+          <defs><linearGradient id="cbg" x1="0" y1="0" x2="1" y2="1"><stop id="cbg1" offset="0" stop-color="#c6f135"/><stop id="cbg2" offset="1" stop-color="#6c3df4"/></linearGradient></defs>
+          <g class="cb-part" data-part="left">
+            <ellipse cx="118" cy="105" rx="52" ry="64" fill="url(#cbg)"/>
+            <path d="M150 78 q34 8 30 34 q-26 12 -44 -6 z" fill="#f2f0ff"/>
+            <rect x="82" y="142" width="32" height="118" rx="16" fill="url(#cbg)" transform="rotate(9 98 200)"/>
+            <circle cx="104" cy="96" r="11" fill="#17102b" class="cb-driver"/>
+          </g>
+          <g class="cb-part" data-part="right">
+            <ellipse cx="242" cy="105" rx="52" ry="64" fill="url(#cbg)"/>
+            <path d="M210 78 q-34 8 -30 34 q26 12 44 -6 z" fill="#f2f0ff"/>
+            <rect x="246" y="142" width="32" height="118" rx="16" fill="url(#cbg)" transform="rotate(-9 262 200)"/>
+            <circle cx="256" cy="96" r="11" fill="#17102b" class="cb-driver"/>
+          </g>
+          <g class="cb-part" data-part="casepart"><rect x="96" y="250" width="168" height="44" rx="22" fill="#0a0a0f"/><text x="180" y="278" text-anchor="middle" fill="#c6f135" font-family="monospace" font-size="13" letter-spacing="6">ZIKID</text></g>
+        </svg>
+      </div>
+      <div id="config-spec-panel"><strong id="csp-name">Volt</strong><span id="csp-line">Loud world · lime / ink / violet · LED matched</span></div>
+      <p class="mono" id="config-summary">Your Zikid: Volt · Bass +4 · ANC 80%</p>
+      <div class="config-actions">
+        <button class="pill pill-ghost" id="save-look">Save look</button>
+        <button class="pill pill-ghost" id="export-card">Export share card</button>
+      </div>
+      <div id="look-strip"></div>
+    </div>
+    <div class="config-right">
+      <h3 class="mono">SOUNDSTAGE — DRAG THE DOT</h3>
+      <div id="xy-pad" tabindex="0" role="slider" aria-label="Soundstage pad. Arrow keys adjust bass, treble and width."><div id="xy-dot"></div><span class="xy-x mono">BASS ↔ TREBLE</span><span class="xy-y mono">INTIMATE ↔ WIDE</span></div>
+      <h3 class="mono">EQ MIXER</h3>
+      <div id="eq-mixer"></div>
+      <h3 class="mono">LIGHT POSITION — DRAG</h3>
+      <div id="light-pad" tabindex="0" role="slider" aria-label="Light position pad"><div id="light-dot">☀</div></div>
+      <h3 class="mono">SPRING FEEL</h3>
+      <canvas id="spring-graph" width="260" height="80"></canvas>
+      <label class="mini-label">Bounce <input type="range" id="spring-bounce" min="0" max="100" value="55"></label>
+    </div>
+  </div>
+  <div id="kit-tray"><span class="mono">YOUR KIT:</span><span id="kit-items">empty — pin a colourway, tips, a case finish</span>
+    <button class="chip" id="pin-colourway">📌 Pin colourway</button><button class="chip" data-kit="XS tips">+ XS tips</button><button class="chip" data-kit="Wireless case">+ Wireless case</button><button class="chip" data-kit="Engraving">+ Engraving</button>
+  </div>
+</section>
+
+<!-- ============ SPECS ============ -->
+<section id="specs">
+  <p class="eyebrow">THE RECEIPTS</p>
+  <div class="specs-grid">
+    <div>
+      <h3 class="mono">SPEC LEADERBOARD</h3>
+      <table id="leaderboard">
+        <tr><th>#</th><th>Metric</th><th>Zikid One*</th><th>Generic buds</th><th></th></tr>
+        <tr><td>1</td><td>Battery (total)</td><td>40h</td><td>24h</td><td class="up">▲ 67%</td></tr>
+        <tr><td>2</td><td>ANC depth</td><td>−48dB</td><td>−32dB</td><td class="up">▲ 50%</td></tr>
+        <tr><td>3</td><td>Latency</td><td>45ms</td><td>180ms</td><td class="up">▲ 4×</td></tr>
+        <tr><td>4</td><td>Weight / bud</td><td>4.1g</td><td>5.6g</td><td class="up">▲ lighter</td></tr>
+      </table>
+      <p class="microcopy">*Concept targets, honestly labelled. Comparative figures are illustrative until lab-verified.</p>
+      <h3 class="mono">FIRST 60 SECONDS</h3>
+      <ol class="flow-steps"><li>Open case</li><li>Pair</li><li>Fit test</li><li>ANC on</li><li>First track</li></ol>
+    </div>
+    <div class="recipe-card">
+      <h3 class="mono">RECIPE — INSIDE THE SOUND</h3>
+      <ul>
+        <li><span>Driver</span><strong>11mm bio-cellulose</strong></li>
+        <li><span>Tuning</span><strong>Warm V, Sinhala-pop ready</strong></li>
+        <li><span>ANC</span><strong>Adaptive −48dB*</strong></li>
+        <li><span>Battery</span><strong>10h + 30h case*</strong></li>
+        <li><span>Water</span><strong>IPX5 sweat/rain</strong></li>
+        <li><span>Finish</span><strong id="recipe-finish">Volt — lime / ink / violet</strong></li>
+      </ul>
+      <h3 class="mono">ANATOMY INDEX</h3>
+      <ul id="anatomy">
+        <li data-part="driver">Driver <span class="mono">×2</span></li>
+        <li data-part="stem">Stem <span class="mono">×2</span></li>
+        <li data-part="tip">Silicone tip <span class="mono">×6 sizes</span></li>
+        <li data-part="hinge">Case hinge <span class="mono">×1</span></li>
+        <li data-part="led">LED ring <span class="mono">×1</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUY ============ -->
+<section id="buy">
+  <p class="eyebrow dark">CHOOSE YOUR WEAPON</p>
+  <h2 class="reveal">Three ways<br/>to go <em>quiet.</em></h2>
+  <div class="buy-grid">
+    <article class="buy-card grad-a tilt"><span class="b-tag">ZIKID LITE</span><strong class="price">Rs 14,990*</strong><ul><li>ENC calls</li><li>30h total*</li><li>IPX4</li></ul><button class="pill pill-ghost buy-btn" data-model="Zikid Lite">Pick Lite</button></article>
+    <article class="buy-card grad-b tilt featured"><span class="b-tag">ZIKID ONE ★</span><strong class="price">Rs 24,990*</strong><ul><li>Adaptive ANC −48dB*</li><li>40h total*</li><li>Wireless charging</li><li>Texture Lab finishes</li></ul><button class="pill pill-black buy-btn" data-model="Zikid One">Pick One</button></article>
+    <article class="buy-card grad-c tilt"><span class="b-tag">ZIKID STUDIO</span><strong class="price">Rs 39,990*</strong><ul><li>Studio tuning + LDAC*</li><li>Custom engraving</li><li>Limited finishes</li></ul><button class="pill pill-ghost buy-btn" data-model="Zikid Studio">Pick Studio</button></article>
+  </div>
+  <p class="version-ladder mono">ZIKID ONE · FIRMWARE v1.0 → v2.4 · EVERY UPDATE FREE, FOREVER — BUY ONCE, KEEP GROWING</p>
+  <p class="microcopy">*Placeholder concept pricing in LKR. 1-year warranty · 14-day returns · island-wide delivery — stated up front, no fine-print games.</p>
+
+  <div class="faq-wrap">
+    <div><h3 class="faq-title">Questions?<br/><em>Good.</em></h3>
+    <svg class="doodle small" viewBox="0 0 120 60" aria-hidden="true"><path d="M10 50 C 30 10, 50 55, 70 20 S 105 15, 112 30" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="112" cy="30" r="4" fill="currentColor"/></svg></div>
+    <div class="faq-list">
+      <details open><summary>When can I actually buy Zikid?</summary><p>This is a concept site — join the drop list below and you'll hear first. No fake countdown timers here.</p></details>
+      <details><summary>Does ANC work on the bus?</summary><p>Adaptive ANC targets low rumble (engines, AC) hardest. Voices soften; announcements stay hearable in Transparency.</p></details>
+      <details><summary>What if they don't fit my ears?</summary><p>Six tip sizes including XS, plus a fit test in the first-60-seconds flow. Still wrong? 14-day returns.</p></details>
+      <details><summary>Is the 3D on this page real?</summary><p>Yes — live WebGL buds built from primitives, tuned by the panel up top. Drag them. That's the point.</p></details>
+    </div>
+  </div>
+
+  <form id="notify" class="notify">
+    <label class="mono" for="notify-email">JOIN THE DROP LIST</label>
+    <input id="notify-email" type="email" placeholder="you@example.lk" required/>
+    <button class="pill pill-black" type="submit">Notify me</button>
+    <span id="notify-msg" role="status"></span>
+  </form>
+</section>
+
+<footer id="footer">
+  <div class="footer-case" id="footer-case" aria-hidden="true"><div class="fc-lid"></div><div class="fc-body"><span>ZIKID</span></div></div>
+  <p class="footer-keep mono">KEEP SCROLLING TO OPEN THE CASE ↓</p>
+  <div class="footer-cols">
+    <div><strong class="logo">ZIKID<sup>®</sup></strong><p>Silence, then bass.<br/>Designed in Colombo.</p></div>
+    <div><h4>Product</h4><a href="#index">Sound</a><a href="#ring">Colourways</a><a href="#config">Configure</a><a href="#buy">Buy</a></div>
+    <div><h4>Lab</h4><a href="#lab">Texture Lab</a><a href="#tunnel">ANC Tunnel</a><a href="#gallery">Zikiders</a></div>
+    <div><h4>Fine print</h4><p>Concept site. Specs &amp; prices are placeholders pending launch verification.</p></div>
+  </div>
+  <p class="footer-base mono">© 2026 ZIKID CONCEPT · INTERACTIVE 3D WEBSITE · BUILT FROM 13 REFERENCE SITES</p>
+</footer>
+</main>
+
+<div id="buy-pill" role="complementary">
+  <button id="buy-pill-main"><span id="buy-pill-text">Zikid One · Volt</span><strong id="buy-pill-price">Rs 24,990*</strong><span class="pill-cta">Configure ↑</span></button>
+  <div id="buy-pill-panel">
+    <p class="mono" id="buy-pill-config">Your Zikid: Volt · Bass +4 · ANC 80%</p>
+    <a class="pill pill-black" href="#buy">Go to buy section</a>
+    <button class="pill pill-ghost" id="copy-config">Copy config</button><button class="pill pill-ghost" id="buy-pill-close">Close</button>
+  </div>
+</div>
+<div id="toast" role="status"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
