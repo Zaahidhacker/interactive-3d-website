@@ -60,12 +60,13 @@
   <div id="hotspot-pop" role="status"></div>
 
   <aside id="dial-panel" aria-label="Live tuning panel">
-    <div class="dial-head"><span>◉ TUNE IT LIVE</span><button id="dial-reset" title="Reset">↺</button></div>
+    <div class="dial-head"><span>◉ TUNE IT LIVE</span><label class="dial-more-btn" for="dial-more-toggle">More dials</label><button id="dial-reset" title="Reset" aria-label="Reset tuning panel">↺</button></div>
+    <input type="checkbox" id="dial-more-toggle" class="dial-more-toggle" aria-label="Show more dials"/>
     <label>Bass <output id="o-bass">+4</output><input type="range" id="d-bass" min="-6" max="12" value="4" step="1"></label>
-    <label>Treble <output id="o-treble">+2</output><input type="range" id="d-treble" min="-6" max="12" value="2" step="1"></label>
+    <div class="dial-more"><label>Treble <output id="o-treble">+2</output><input type="range" id="d-treble" min="-6" max="12" value="2" step="1"></label></div>
     <label>ANC strength <output id="o-anc">80%</output><input type="range" id="d-anc" min="0" max="100" value="80" step="1"></label>
-    <label>LED glow <output id="o-glow">60%</output><input type="range" id="d-glow" min="0" max="100" value="60" step="1"></label>
-    <label>Spin <output id="o-spin">1.0×</output><input type="range" id="d-spin" min="0" max="30" value="10" step="1"></label>
+    <div class="dial-more"><label>LED glow <output id="o-glow">60%</output><input type="range" id="d-glow" min="0" max="100" value="60" step="1"></label></div>
+    <div class="dial-more"><label>Spin <output id="o-spin">1.0×</output><input type="range" id="d-spin" min="0" max="30" value="10" step="1"></label></div>
     <div class="fx-row">
       <button class="chip fx" data-fx="grain">Grain</button>
       <button class="chip fx" data-fx="glitch">Glitch</button>
@@ -84,29 +85,30 @@
 <div class="press-strip"><span>Concept press strip —</span><strong>SOUNDCHECK</strong><strong>·</strong><strong>THE DAILY DROP</strong><strong>·</strong><strong>BASSLINE LK</strong><strong>·</strong><strong>TECHKATHA</strong><strong>·</strong><strong>STUDIO 9</strong></div>
 
 <!-- fit finder -->
-<section id="finder" data-chapter="02">
+<section id="finder" class="chapter-centre" data-chapter="02">
   <p class="eyebrow dark">02 — FIND YOUR FIT</p>
   <h2 class="reveal">Tell the buds<br/>how you <em>live.</em></h2>
   <div class="prompt-bar">
-    <span class="prompt-icon">⌕</span>
+    <span class="prompt-icon"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
     <input id="fit-input" type="text" placeholder="I run at Galle Face, I need bass that survives the bus…" aria-label="Describe how you listen"/>
     <button class="pill pill-black" id="fit-go">Match me</button>
   </div>
   <div class="intent-chips">
-    <button class="chip intent" data-target="#tunnel" data-msg="ANC Max · Volt — noise gone, pace up.">🏃 For running</button>
-    <button class="chip intent" data-target="#index" data-msg="Call clarity mode · 6-mic array front and centre.">📞 Calls all day</button>
-    <button class="chip intent" data-target="#lab" data-msg="Bass +9 · Texture Lab preset: Toxic metaballs.">🔊 Deep bass</button>
-    <button class="chip intent" data-target="#specs" data-msg="XS tips in the box · 4.1g feather stem.">👂 Tiny ears</button>
-    <button class="chip intent" data-target="#ring" data-msg="Ultraviolet world — calm outside, loud inside.">🌙 Night owl</button>
+    <button class="chip intent" data-target="#tunnel" data-msg="ANC Max · Volt — noise gone, pace up."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>For running</button>
+    <button class="chip intent" data-target="#index" data-msg="Call clarity mode · 6-mic array front and centre."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Calls all day</button>
+    <button class="chip intent" data-target="#lab" data-msg="Bass +9 · Texture Lab preset: Toxic metaballs."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>Deep bass</button>
+    <button class="chip intent" data-target="#specs" data-msg="XS tips in the box · 4.1g feather stem."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10a5 5 0 0 1 10 0c0 3-2 4-2 7a3 3 0 0 1-6 0"/><path d="M10.5 10a1.8 1.8 0 0 1 3.4.8c0 1.4-1.4 1.7-1.4 3.2"/></svg>Tiny ears</button>
+    <button class="chip intent" data-target="#ring" data-msg="Ultraviolet world — calm outside, loud inside."><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>Night owl</button>
   </div>
   <p id="fit-answer" class="mono" role="status"></p>
+  <ul class="spec-row mono" aria-hidden="true"><li>XS–XL TIPS ×6</li><li>4.1G PER BUD</li><li>IPX5 RAIN-PROOF*</li><li>6-MIC CALL ARRAY</li><li>45MS GAME MODE*</li></ul>
 </section>
 
 <!-- ticker -->
 <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker1"></div></div>
 
 <!-- ============ INDEX ============ -->
-<section id="index" data-chapter="03">
+<section id="index" class="chapter-mono" data-chapter="03">
   <p class="eyebrow">03 — THE INDEX</p>
   <div class="index-wrap">
     <ul class="index-list">
@@ -117,7 +119,7 @@
       <li data-pose="fit"><span class="idx-arrow">→</span>FIT</li>
     </ul>
     <div class="index-stage">
-      <div class="index-orb" id="index-orb"><span id="index-emoji">🔇</span></div>
+      <div class="index-orb" id="index-orb"><span id="index-emoji"><svg class="ico ico-bud" viewBox="0 0 80 100" aria-hidden="true"><ellipse cx="35" cy="33" rx="26" ry="31" fill="#fff"/><path d="M50 18q16 4 14 16q-12 6-21-3z" fill="#c6f135"/><rect x="21" y="52" width="17" height="44" rx="8.5" fill="#fff" transform="rotate(8 27 73)"/><circle cx="30" cy="30" r="5.5" fill="#17102b"/></svg></span></div>
       <p id="index-copy"><strong>ANC</strong> — adaptive silence that reads the room 48,000 times a second.*</p>
       <div class="seg" role="group" aria-label="ANC mode">
         <button class="seg-btn active" data-anc="on">ANC On</button>
@@ -128,6 +130,7 @@
       <div class="voice-orb-wrap"><canvas id="voice-orb" width="150" height="150" aria-hidden="true"></canvas><p class="mono">VOICE ORB — BREATHES WITH ANC</p></div>
     </div>
   </div>
+  <ul class="spec-row mono on-dark" aria-hidden="true"><li>ANC −48DB*</li><li>11MM BIO-CELLULOSE</li><li>40H TOTAL*</li><li>USB-C · 10MIN = 5H*</li><li>BLUETOOTH 5.4*</li></ul>
 </section>
 
 <!-- ============ TUNNEL ============ -->
@@ -137,11 +140,12 @@
     <div id="tunnel-scene" aria-hidden="true"></div>
     <h2 class="tunnel-title">Noise goes in.<br/><em>Nothing</em> comes out.</h2>
     <label class="scrub-label mono">SCRUB THE SILENCE <input type="range" id="tunnel-scrub" min="0" max="100" value="0"></label>
+    <ul class="spec-row mono on-dark tunnel-spec" aria-hidden="true"><li>BUS RUMBLE −32DB</li><li>AC HUM −28DB</li><li>CROWD −18DB</li><li>YOUR TRACK 0DB</li></ul>
   </div>
 </section>
 
 <!-- ============ RING ============ -->
-<section id="ring" data-chapter="05">
+<section id="ring" class="chapter-tight" data-chapter="05">
   <p class="eyebrow dark">05 — COLOURWAY WORLDS</p>
   <h2 class="reveal">Seven worlds.<br/>One <em>pair of ears.</em></h2>
   <div class="mood-chips">
@@ -150,7 +154,7 @@
     <button class="chip mood" data-mood="calm">Calm</button>
     <button class="chip mood" data-mood="night">Night</button>
     <button class="chip mood" data-mood="sport">Sport</button>
-    <button class="chip" id="roll-look">🎲 Roll a look</button>
+    <button class="chip" id="roll-look"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg>Roll a look</button>
   </div>
   <div id="ring-stage" aria-label="Drag to spin the colourway ring">
     <div id="ring-track"></div>
@@ -164,8 +168,9 @@
 </section>
 
 <!-- ============ BENTO ============ -->
-<section id="bento" data-chapter="06">
-  <p class="eyebrow">06 — NUMBERS THAT SLAP</p>
+<section id="bento" class="chapter-sans" data-chapter="06">
+  <p class="eyebrow">06 — BENTO, BUT MAKE IT PROOF</p>
+  <h2 class="reveal h-sans">Numbers<br/>that slap.</h2>
   <div class="bento-grid">
     <article class="bento big tilt"><span class="b-tag">BATTERY</span><strong class="ticker-num" data-to="40">0</strong><span class="b-unit">hours total*</span><div class="batt-ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42"/><circle class="ring-fg" cx="50" cy="50" r="42"/></svg></div></article>
     <article class="bento tilt"><span class="b-tag">ANC DEPTH</span><strong>−<span class="ticker-num" data-to="48">0</span>dB*</strong><small>adaptive, wind-aware</small></article>
@@ -205,7 +210,7 @@
 </section>
 
 <!-- ============ GALLERY ============ -->
-<section id="gallery" data-chapter="08">
+<section id="gallery" class="chapter-centre" data-chapter="08">
   <p class="eyebrow dark">08 — WHAT ZIKIDERS SAY..</p>
   <h2 class="reveal">Worn loud<br/>across <em>the island.</em></h2>
   <div class="gallery-filters">
@@ -226,7 +231,7 @@
 </section>
 
 <!-- editorial band -->
-<section id="editorial">
+<section id="editorial" class="chapter-centre">
   <p class="eyebrow light">THE JOURNAL</p>
   <h2 class="reveal light">Tuned in Colombo.<br/><em>Heard everywhere.</em></h2>
   <p class="ed-copy">We voiced Zikid One on the sounds of home — bus brakes on Galle Road, rain on a Pettah awning, the hush before a baila drop. Then we engineered the silence to hold all of it. Three colours per scene. One idea per screen. Nothing between you and the track.</p>
@@ -234,7 +239,7 @@
 </section>
 
 <!-- ============ CONFIG ============ -->
-<section id="config" data-chapter="09">
+<section id="config" class="chapter-tight" data-chapter="09">
   <p class="eyebrow dark">09 — CONFIGURE YOURS</p>
   <h2 class="reveal">Build your <em>kit.</em></h2>
   <div class="config-triptych">
@@ -284,20 +289,21 @@
       <h3 class="mono">EQ MIXER</h3>
       <div id="eq-mixer"></div>
       <h3 class="mono">LIGHT POSITION — DRAG</h3>
-      <div id="light-pad" tabindex="0" role="slider" aria-label="Light position pad"><div id="light-dot">☀</div></div>
+      <div id="light-pad" tabindex="0" role="slider" aria-label="Light position pad"><div id="light-dot" aria-hidden="true"></div></div>
       <h3 class="mono">SPRING FEEL</h3>
       <canvas id="spring-graph" width="260" height="80"></canvas>
       <label class="mini-label">Bounce <input type="range" id="spring-bounce" min="0" max="100" value="55"></label>
     </div>
   </div>
   <div id="kit-tray"><span class="mono">YOUR KIT:</span><span id="kit-items">empty — pin a colourway, tips, a case finish</span>
-    <button class="chip" id="pin-colourway">📌 Pin colourway</button><button class="chip" data-kit="XS tips">+ XS tips</button><button class="chip" data-kit="Wireless case">+ Wireless case</button><button class="chip" data-kit="Engraving">+ Engraving</button>
+    <button class="chip" id="pin-colourway"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Pin colourway</button><button class="chip" data-kit="XS tips">+ XS tips</button><button class="chip" data-kit="Wireless case">+ Wireless case</button><button class="chip" data-kit="Engraving">+ Engraving</button>
   </div>
 </section>
 
 <!-- ============ SPECS ============ -->
-<section id="specs">
+<section id="specs" class="chapter-tight">
   <p class="eyebrow">THE RECEIPTS</p>
+  <h2 class="reveal">Proof, not <em>promises.</em></h2>
   <div class="specs-grid">
     <div>
       <h3 class="mono">SPEC LEADERBOARD</h3>
@@ -335,7 +341,7 @@
 </section>
 
 <!-- ============ BUY ============ -->
-<section id="buy">
+<section id="buy" class="chapter-centre">
   <p class="eyebrow dark">CHOOSE YOUR WEAPON</p>
   <h2 class="reveal">Three ways<br/>to go <em>quiet.</em></h2>
   <div class="buy-grid">
